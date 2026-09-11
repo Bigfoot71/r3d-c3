@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // ENUMS TYPES
@@ -102,7 +103,7 @@ extern fn bool is_mesh_valid(R3DMesh mesh) @cname("R3D_IsMeshValid");
  @param front_dir : `direction vector for the quad's front face`
  @return `mesh ready for rendering`
 *>
-extern fn R3DMesh gen_mesh_quad(float width, float length, int res_x, int res_z, RLVector3 front_dir) @cname("R3D_GenMeshQuad");
+extern fn R3DMesh gen_mesh_quad(float width, float length, int res_x, int res_z, Vec3 front_dir) @cname("R3D_GenMeshQuad");
 
 <*
  Generate a plane mesh.
@@ -123,7 +124,7 @@ extern fn R3DMesh gen_mesh_plane(float width, float length, int res_x, int res_z
  @param front_dir : `direction vector for the polygon's front face`
  @return `mesh ready for rendering`
 *>
-extern fn R3DMesh gen_mesh_poly(int sides, float radius, RLVector3 front_dir) @cname("R3D_GenMeshPoly");
+extern fn R3DMesh gen_mesh_poly(int sides, float radius, Vec3 front_dir) @cname("R3D_GenMeshPoly");
 
 <*
  Generate a cube mesh.
@@ -157,7 +158,7 @@ extern fn R3DMesh gen_mesh_cube_ex(float width, float height, float length, int 
  @param slope_normal : `direction of the slope`
  @return `mesh ready for rendering`
 *>
-extern fn R3DMesh gen_mesh_slope(float width, float height, float length, RLVector3 slope_normal) @cname("R3D_GenMeshSlope");
+extern fn R3DMesh gen_mesh_slope(float width, float height, float length, Vec3 slope_normal) @cname("R3D_GenMeshSlope");
 
 <*
  Generate a sphere mesh.
@@ -243,7 +244,7 @@ extern fn R3DMesh gen_mesh_knot(float radius, float size, int rad_seg, int sides
  @param size : `3D dimensions of terrain`
  @return `mesh ready for rendering`
 *>
-extern fn R3DMesh gen_mesh_heightmap(RLImage heightmap, RLVector3 size) @cname("R3D_GenMeshHeightmap");
+extern fn R3DMesh gen_mesh_heightmap(RLImage heightmap, Vec3 size) @cname("R3D_GenMeshHeightmap");
 
 <*
  Generate a cubicmap voxel mesh.
@@ -252,7 +253,7 @@ extern fn R3DMesh gen_mesh_heightmap(RLImage heightmap, RLVector3 size) @cname("
  @param cube_size : `size of each cube`
  @return `mesh ready for rendering`
 *>
-extern fn R3DMesh gen_mesh_cubicmap(RLImage cubicmap, RLVector3 cube_size) @cname("R3D_GenMeshCubicmap");
+extern fn R3DMesh gen_mesh_cubicmap(RLImage cubicmap, Vec3 cube_size) @cname("R3D_GenMeshCubicmap");
 
 <*
  Upload a mesh data on the GPU.

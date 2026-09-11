@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCTS TYPES
@@ -23,17 +24,17 @@ import raylib55;
 *>
 struct R3DDecal
 {
-    R3DAlbedoMap albedo;         // Albedo map (if the texture is undefined, implicitly treat `apply_color` as false, with alpha = 1.0)
-    R3DEmissionMap emission;     // Emission map
-    R3DNormalMap normal;         // Normal map
-    R3DOrmMap orm;                // Occlusion-Roughness-Metalness map
-    RLVector2 uv_offset;          // UV offset (default: {0.0f, 0.0f})
-    RLVector2 uv_scale;           // UV scale (default: {1.0f, 1.0f})
-    float alpha_cutoff;           // Alpha cutoff threshold (default: 0.01f)
-    float normal_threshold;       // Maximum angle against the surface normal to draw decal. 0.0f disables threshold. (default: 0.0f)
-    float fade_width;             // The width of fading along the normal threshold (default: 0.0f)
-    bool apply_color;             // Indicates that the albedo color will not be rendered, only the alpha component of the albedo will be used as a mask. (default: true)
-    R3DSurfaceShader* shader;    // Custom shader applied to the decal (default: NULL)
+    R3DAlbedoMap albedo;        // Albedo map (if the texture is undefined, implicitly treat `apply_color` as false, with alpha = 1.0)
+    R3DEmissionMap emission;    // Emission map
+    R3DNormalMap normal;        // Normal map
+    R3DOrmMap orm;              // Occlusion-Roughness-Metalness map
+    Vec2 uv_offset;             // UV offset (default: {0.0f, 0.0f})
+    Vec2 uv_scale;              // UV scale (default: {1.0f, 1.0f})
+    float alpha_cutoff;         // Alpha cutoff threshold (default: 0.01f)
+    float normal_threshold;     // Maximum angle against the surface normal to draw decal. 0.0f disables threshold. (default: 0.0f)
+    float fade_width;           // The width of fading along the normal threshold (default: 0.0f)
+    bool apply_color;           // Indicates that the albedo color will not be rendered, only the alpha component of the albedo will be used as a mask. (default: true)
+    R3DSurfaceShader* shader;   // Custom shader applied to the decal (default: NULL)
 }
 
 // ========================================

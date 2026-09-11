@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // ENUM TYPES
@@ -70,8 +71,8 @@ const R3DLayer LAYER_ALL = (R3DLayer)0xFFFFFFFF;
 *>
 struct R3DCamera
 {
-    RLVector3 position;          // Camera world-space position.
-    RLQuaternion rotation;       // Camera world-space orientation.
+    Vec3 position;               // Camera world-space position.
+    Quat rotation;               // Camera world-space orientation.
     double fovy;                 // Vertical field of view in degrees for perspective projection; vertical size for orthographic projection.
     double near_plane;           // Distance to the near clipping plane.
     double far_plane;            // Distance to the far clipping plane.
@@ -130,7 +131,7 @@ extern fn RLCamera3D camera_to_rl(R3DCamera camera) @cname("R3D_CameraToRL");
  @param target : `point to look at`
  @param up : `up vector reference`
 *>
-extern fn void camera_look_at(R3DCamera* camera, RLVector3 target, RLVector3 up) @cname("R3D_CameraLookAt");
+extern fn void camera_look_at(R3DCamera* camera, Vec3 target, Vec3 up) @cname("R3D_CameraLookAt");
 
 <*
  Returns the camera forward direction in world space.
@@ -138,7 +139,7 @@ extern fn void camera_look_at(R3DCamera* camera, RLVector3 target, RLVector3 up)
  @param camera : `camera`
  @return `forward direction vector`
 *>
-extern fn RLVector3 get_camera_forward(R3DCamera camera) @cname("R3D_GetCameraForward");
+extern fn Vec3 get_camera_forward(R3DCamera camera) @cname("R3D_GetCameraForward");
 
 <*
  Returns the camera right direction in world space.
@@ -146,7 +147,7 @@ extern fn RLVector3 get_camera_forward(R3DCamera camera) @cname("R3D_GetCameraFo
  @param camera : `camera`
  @return `right direction vector`
 *>
-extern fn RLVector3 get_camera_right(R3DCamera camera) @cname("R3D_GetCameraRight");
+extern fn Vec3 get_camera_right(R3DCamera camera) @cname("R3D_GetCameraRight");
 
 <*
  Returns the camera up direction in world space.
@@ -154,7 +155,7 @@ extern fn RLVector3 get_camera_right(R3DCamera camera) @cname("R3D_GetCameraRigh
  @param camera : `camera`
  @return `up direction vector`
 *>
-extern fn RLVector3 get_camera_up(R3DCamera camera) @cname("R3D_GetCameraUp");
+extern fn Vec3 get_camera_up(R3DCamera camera) @cname("R3D_GetCameraUp");
 
 <*
  Returns the camera view matrix.
@@ -162,7 +163,7 @@ extern fn RLVector3 get_camera_up(R3DCamera camera) @cname("R3D_GetCameraUp");
  @param camera : `camera`
  @return `view matrix`
 *>
-extern fn RLMatrix get_camera_view(R3DCamera camera) @cname("R3D_GetCameraView");
+extern fn Mat4 get_camera_view(R3DCamera camera) @cname("R3D_GetCameraView");
 
 <*
  Returns the camera projection matrix.
@@ -171,7 +172,7 @@ extern fn RLMatrix get_camera_view(R3DCamera camera) @cname("R3D_GetCameraView")
  @param aspect : `viewport aspect ratio`
  @return `projection matrix`
 *>
-extern fn RLMatrix get_camera_proj(R3DCamera camera, double aspect) @cname("R3D_GetCameraProj");
+extern fn Mat4 get_camera_proj(R3DCamera camera, double aspect) @cname("R3D_GetCameraProj");
 
 <*
  Returns the combined view-projection matrix.
@@ -180,7 +181,7 @@ extern fn RLMatrix get_camera_proj(R3DCamera camera, double aspect) @cname("R3D_
  @param aspect : `viewport aspect ratio`
  @return `view-projection matrix`
 *>
-extern fn RLMatrix get_camera_view_proj(R3DCamera camera, double aspect) @cname("R3D_GetCameraViewProj");
+extern fn Mat4 get_camera_view_proj(R3DCamera camera, double aspect) @cname("R3D_GetCameraViewProj");
 
 <*
  Moves the camera in world space.
@@ -188,7 +189,7 @@ extern fn RLMatrix get_camera_view_proj(R3DCamera camera, double aspect) @cname(
  @param camera : `camera to move`
  @param delta : `displacement in world space`
 *>
-extern fn void move_camera(R3DCamera* camera, RLVector3 delta) @cname("R3D_MoveCamera");
+extern fn void move_camera(R3DCamera* camera, Vec3 delta) @cname("R3D_MoveCamera");
 
 <*
  Moves the camera in local space.
@@ -196,7 +197,7 @@ extern fn void move_camera(R3DCamera* camera, RLVector3 delta) @cname("R3D_MoveC
  @param camera : `camera to move`
  @param delta : `displacement in local space`
 *>
-extern fn void move_camera_local(R3DCamera* camera, RLVector3 delta) @cname("R3D_MoveCameraLocal");
+extern fn void move_camera_local(R3DCamera* camera, Vec3 delta) @cname("R3D_MoveCameraLocal");
 
 <*
  Rotates the camera using a quaternion.
@@ -204,7 +205,7 @@ extern fn void move_camera_local(R3DCamera* camera, RLVector3 delta) @cname("R3D
  @param camera : `camera to rotate`
  @param rotation : `rotation to apply`
 *>
-extern fn void camera_rotate(R3DCamera* camera, RLQuaternion rotation) @cname("R3D_CameraRotate");
+extern fn void camera_rotate(R3DCamera* camera, Quat rotation) @cname("R3D_CameraRotate");
 
 <*
  Rotates the camera around its local X axis.

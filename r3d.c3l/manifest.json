@@ -3,16 +3,16 @@
     "targets" : {
         "linux-x64" : {
             "link-args" : [],
-            "dependencies" : ["raylib55"],
+            "dependencies" : ["raylib6"],
             "linked-libraries" : ["r3d", "raylib", "assimp", "stdc++", "z"]
         },
         "macos-aarch64" : {
             "link-args" : [],
-            "dependencies" : ["raylib55"],
+            "dependencies" : ["raylib6"],
             "linked-libraries" : ["r3d", "raylib", "assimp", "c++", "z"]
         },
         "windows-x64" : {
-            "dependencies" : ["raylib55"],
+            "dependencies" : ["raylib6"],
             "linked-libraries" : ["r3d", "raylib", "assimp-vc143-mt", "zlibstatic"]
         }
     }

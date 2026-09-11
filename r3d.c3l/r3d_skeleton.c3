@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCTS TYPES
@@ -33,15 +34,15 @@ struct R3DBoneInfo
 *>
 struct R3DSkeleton
 {
-    R3DBoneInfo* bones;      // Array of bone descriptors defining the hierarchy and names.
-    int bone_count;          // Total number of bones in the skeleton.
+    R3DBoneInfo* bones;  // Array of bone descriptors defining the hierarchy and names.
+    int bone_count;      // Total number of bones in the skeleton.
 
-    RLMatrix* local_bind;    // Bind pose matrices relative to parent
-    RLMatrix* model_bind;    // Bind pose matrices in model/global space
-    RLMatrix* inv_bind;      // Inverse bind matrices (model space) for skinning
-    RLMatrix root_bind;      // Root correction if local bind is not identity
+    Mat4* local_bind;    // Bind pose matrices relative to parent
+    Mat4* model_bind;    // Bind pose matrices in model/global space
+    Mat4* inv_bind;      // Inverse bind matrices (model space) for skinning
+    Mat4 root_bind;      // Root correction if local bind is not identity
 
-    uint skin_texture;       // Texture ID that contains the bind pose for GPU skinning. This is a 1D Texture RGBA16F 4*bone_count.
+    uint skin_texture;   // Texture ID that contains the bind pose for GPU skinning. This is a 1D Texture RGBA16F 4*bone_count.
 }
 
 // ========================================

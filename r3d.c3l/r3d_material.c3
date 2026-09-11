@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // ENUMS TYPES
@@ -196,8 +197,8 @@ struct R3DMaterial
     R3DNormalMap normal;                     // Normal map
     R3DOrmMap orm;                           // Occlusion-Roughness-Metalness map
 
-    RLVector2 uv_offset;                     // UV offset (default: {0.0f, 0.0f})
-    RLVector2 uv_scale;                      // UV scale (default: {1.0f, 1.0f})
+    Vec2 uv_offset;                          // UV offset (default: {0.0f, 0.0f})
+    Vec2 uv_scale;                           // UV scale (default: {1.0f, 1.0f})
     float alpha_cutoff;                      // Alpha cutoff threshold (default: 0.01f)
 
     R3DDepthState depth;                     // Depth test configuration (default: standard)

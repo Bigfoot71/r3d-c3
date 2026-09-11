@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCTS TYPES
@@ -69,9 +70,9 @@ struct R3DAnimationPlayer
     R3DAnimationState* states;     // Array of animation states, one per animation.
     int active_anim_index;         // Index of the current animation.
 
-    RLMatrix* local_pose;          // Array of bone transforms representing the blended local pose.
-    RLMatrix* model_pose;          // Array of bone transforms in model space, obtained by hierarchical accumulation.
-    RLMatrix* skin_buffer;         // Array of final skinning matrices (invBind * modelPose), sent to the GPU.
+    Mat4* local_pose;              // Array of bone transforms representing the blended local pose.
+    Mat4* model_pose;              // Array of bone transforms in model space, obtained by hierarchical accumulation.
+    Mat4* skin_buffer;             // Array of final skinning matrices (invBind * modelPose), sent to the GPU.
     uint skin_texture;             // GPU texture ID storing the skinning matrices as a 1D RGBA16F texture.
 
     R3DAnimationEventCallback event_callback;  // Callback function to receive animation events.

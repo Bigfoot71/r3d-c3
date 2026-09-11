@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ----------------------------------------
 // UTILS: Default Texture Retrieval Functions
@@ -80,7 +81,7 @@ extern fn RLTexture2D get_buffer_depth() @cname("R3D_GetBufferDepth");
 
  @return `the current view matrix`
 *>
-extern fn RLMatrix get_matrix_view() @cname("R3D_GetMatrixView");
+extern fn Mat4 get_matrix_view() @cname("R3D_GetMatrixView");
 
 <*
  Retrieves the inverse view matrix.
@@ -90,7 +91,7 @@ extern fn RLMatrix get_matrix_view() @cname("R3D_GetMatrixView");
 
  @return `the current inverse view matrix`
 *>
-extern fn RLMatrix get_matrix_inv_view() @cname("R3D_GetMatrixInvView");
+extern fn Mat4 get_matrix_inv_view() @cname("R3D_GetMatrixInvView");
 
 <*
  Retrieves the projection matrix.
@@ -100,7 +101,7 @@ extern fn RLMatrix get_matrix_inv_view() @cname("R3D_GetMatrixInvView");
 
  @return `the current projection matrix`
 *>
-extern fn RLMatrix get_matrix_projection() @cname("R3D_GetMatrixProjection");
+extern fn Mat4 get_matrix_projection() @cname("R3D_GetMatrixProjection");
 
 <*
  Retrieves the inverse projection matrix.
@@ -110,7 +111,7 @@ extern fn RLMatrix get_matrix_projection() @cname("R3D_GetMatrixProjection");
 
  @return `the current inverse projection matrix`
 *>
-extern fn RLMatrix get_matrix_inv_projection() @cname("R3D_GetMatrixInvProjection");
+extern fn Mat4 get_matrix_inv_projection() @cname("R3D_GetMatrixInvProjection");
 
 <*
  Retrieves the view-projection matrix.
@@ -120,4 +121,4 @@ extern fn RLMatrix get_matrix_inv_projection() @cname("R3D_GetMatrixInvProjectio
 
  @return `the current view-projection matrix`
 *>
-extern fn RLMatrix get_matrix_view_projection() @cname("R3D_GetMatrixViewProjection");
+extern fn Mat4 get_matrix_view_projection() @cname("R3D_GetMatrixViewProjection");

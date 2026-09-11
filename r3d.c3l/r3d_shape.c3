@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCTS TYPES
@@ -25,11 +26,11 @@ typedef R3DBoundingBox = RLBoundingBox;
 *>
 struct R3DOrientedBox
 {
-    RLVector3 center;
-    RLVector3 axis_x;
-    RLVector3 axis_y;
-    RLVector3 axis_z;
-    RLVector3 half_extents;
+    Vec3 center;
+    Vec3 axis_x;
+    Vec3 axis_y;
+    Vec3 axis_z;
+    Vec3 half_extents;
 }
 
 <*
@@ -37,9 +38,9 @@ struct R3DOrientedBox
 *>
 struct R3DCapsule
 {
-    RLVector3 start;    // Start point of capsule axis
-    RLVector3 end;      // End point of capsule axis
-    float radius;       // Capsule radius
+    Vec3 start;    // Start point of capsule axis
+    Vec3 end;      // End point of capsule axis
+    float radius;  // Capsule radius
 }
 
 <*
@@ -47,10 +48,10 @@ struct R3DCapsule
 *>
 struct R3DPenetration
 {
-    bool collides;     // Whether shapes are overlapping
-    float depth;       // Penetration depth
-    RLVector3 normal;  // Collision normal (direction to resolve penetration)
-    RLVector3 mtv;     // Minimum Translation Vector (normal * depth)
+    bool collides; // Whether shapes are overlapping
+    float depth;   // Penetration depth
+    Vec3 normal;   // Collision normal (direction to resolve penetration)
+    Vec3 mtv;      // Minimum Translation Vector (normal * depth)
 }
 
 // ========================================
@@ -64,7 +65,7 @@ struct R3DPenetration
  @param half_extents : `half-extents along each axis`
  @return `computed bounding box`
 *>
-extern fn R3DBoundingBox get_bounding_box(RLVector3 center, RLVector3 half_extents) @cname("R3D_GetBoundingBox");
+extern fn R3DBoundingBox get_bounding_box(Vec3 center, Vec3 half_extents) @cname("R3D_GetBoundingBox");
 
 <*
  Compute an oriented bounding box from an AABB and transform.
@@ -73,7 +74,7 @@ extern fn R3DBoundingBox get_bounding_box(RLVector3 center, RLVector3 half_exten
  @param transform : `transform to apply`
  @return `computed oriented bounding box`
 *>
-extern fn R3DOrientedBox get_oriented_box(R3DBoundingBox aabb, RLMatrix transform) @cname("R3D_GetOrientedBox");
+extern fn R3DOrientedBox get_oriented_box(R3DBoundingBox aabb, Mat4 transform) @cname("R3D_GetOrientedBox");
 
 <*
  Check if two axis-aligned bounding boxes intersect
@@ -92,7 +93,7 @@ extern fn bool check_collision_bounding_boxes(R3DBoundingBox box1, R3DBoundingBo
  @param radius : `sphere radius`
  @return `true if collision detected`
 *>
-extern fn bool check_collision_bounding_box_sphere(R3DBoundingBox box, RLVector3 center, float radius) @cname("R3D_CheckCollisionBoundingBoxSphere");
+extern fn bool check_collision_bounding_box_sphere(R3DBoundingBox box, Vec3 center, float radius) @cname("R3D_CheckCollisionBoundingBoxSphere");
 
 <*
  Check if two oriented bounding boxes intersect
@@ -111,7 +112,7 @@ extern fn bool check_collision_oriented_boxes(R3DOrientedBox box1, R3DOrientedBo
  @param radius : `sphere radius`
  @return `true if collision detected`
 *>
-extern fn bool check_collision_oriented_box_sphere(R3DOrientedBox box, RLVector3 center, float radius) @cname("R3D_CheckCollisionOrientedBoxSphere");
+extern fn bool check_collision_oriented_box_sphere(R3DOrientedBox box, Vec3 center, float radius) @cname("R3D_CheckCollisionOrientedBoxSphere");
 
 <*
  Check if two spheres intersect
@@ -122,7 +123,7 @@ extern fn bool check_collision_oriented_box_sphere(R3DOrientedBox box, RLVector3
  @param radius2 : `second sphere radius`
  @return `true if collision detected`
 *>
-extern fn bool check_collision_spheres(RLVector3 center1, float radius1, RLVector3 center2, float radius2) @cname("R3D_CheckCollisionSpheres");
+extern fn bool check_collision_spheres(Vec3 center1, float radius1, Vec3 center2, float radius2) @cname("R3D_CheckCollisionSpheres");
 
 <*
  Check if capsule intersects with bounding box
@@ -150,7 +151,7 @@ extern fn bool check_collision_capsule_oriented_box(R3DCapsule capsule, R3DOrien
  @param radius : `sphere radius`
  @return `true if collision detected`
 *>
-extern fn bool check_collision_capsule_sphere(R3DCapsule capsule, RLVector3 center, float radius) @cname("R3D_CheckCollisionCapsuleSphere");
+extern fn bool check_collision_capsule_sphere(R3DCapsule capsule, Vec3 center, float radius) @cname("R3D_CheckCollisionCapsuleSphere");
 
 <*
  Check if two capsules intersect
@@ -169,7 +170,7 @@ extern fn bool check_collision_capsules(R3DCapsule a, R3DCapsule b) @cname("R3D_
  @param transform : `mesh transform`
  @return `true if collision detected`
 *>
-extern fn bool check_collision_capsule_mesh(R3DCapsule capsule, R3DMeshData mesh, RLMatrix transform) @cname("R3D_CheckCollisionCapsuleMesh");
+extern fn bool check_collision_capsule_mesh(R3DCapsule capsule, R3DMeshData mesh, Mat4 transform) @cname("R3D_CheckCollisionCapsuleMesh");
 
 <*
  Check penetration between two axis-aligned bounding boxes
@@ -188,7 +189,7 @@ extern fn R3DPenetration check_penetration_bounding_boxes(R3DBoundingBox box1, R
  @param radius : `sphere radius`
  @return `penetration information`
 *>
-extern fn R3DPenetration check_penetration_bounding_box_sphere(R3DBoundingBox box, RLVector3 center, float radius) @cname("R3D_CheckPenetrationBoundingBoxSphere");
+extern fn R3DPenetration check_penetration_bounding_box_sphere(R3DBoundingBox box, Vec3 center, float radius) @cname("R3D_CheckPenetrationBoundingBoxSphere");
 
 <*
  Check penetration between two oriented bounding boxes
@@ -207,7 +208,7 @@ extern fn R3DPenetration check_penetration_oriented_boxes(R3DOrientedBox box1, R
  @param radius : `sphere radius`
  @return `penetration information`
 *>
-extern fn R3DPenetration check_penetration_oriented_box_sphere(R3DOrientedBox box, RLVector3 center, float radius) @cname("R3D_CheckPenetrationOrientedBoxSphere");
+extern fn R3DPenetration check_penetration_oriented_box_sphere(R3DOrientedBox box, Vec3 center, float radius) @cname("R3D_CheckPenetrationOrientedBoxSphere");
 
 <*
  Check penetration between two spheres
@@ -218,7 +219,7 @@ extern fn R3DPenetration check_penetration_oriented_box_sphere(R3DOrientedBox bo
  @param radius2 : `second sphere radius`
  @return `penetration information`
 *>
-extern fn R3DPenetration check_penetration_spheres(RLVector3 center1, float radius1, RLVector3 center2, float radius2) @cname("R3D_CheckPenetrationSpheres");
+extern fn R3DPenetration check_penetration_spheres(Vec3 center1, float radius1, Vec3 center2, float radius2) @cname("R3D_CheckPenetrationSpheres");
 
 <*
  Check penetration between a capsule and a bounding box
@@ -246,7 +247,7 @@ extern fn R3DPenetration check_penetration_capsule_oriented_box(R3DCapsule capsu
  @param radius : `sphere radius`
  @return `penetration information`
 *>
-extern fn R3DPenetration check_penetration_capsule_sphere(R3DCapsule capsule, RLVector3 center, float radius) @cname("R3D_CheckPenetrationCapsuleSphere");
+extern fn R3DPenetration check_penetration_capsule_sphere(R3DCapsule capsule, Vec3 center, float radius) @cname("R3D_CheckPenetrationCapsuleSphere");
 
 <*
  Check penetration between two capsules
@@ -266,7 +267,7 @@ extern fn R3DPenetration check_penetration_capsules(R3DCapsule a, R3DCapsule b) 
  @param p3 : `third triangle vertex`
  @return `ray collision info (hit, distance, point, normal)`
 *>
-extern fn RLRayCollision raycast_triangle(RLRay ray, RLVector3 p1, RLVector3 p2, RLVector3 p3) @cname("R3D_RaycastTriangle");
+extern fn RLRayCollision raycast_triangle(RLRay ray, Vec3 p1, Vec3 p2, Vec3 p3) @cname("R3D_RaycastTriangle");
 
 <*
  Cast a ray against a quad
@@ -280,7 +281,7 @@ extern fn RLRayCollision raycast_triangle(RLRay ray, RLVector3 p1, RLVector3 p2,
  @param p4 : `fourth quad vertex`
  @return `ray collision info (hit, distance, point, normal)`
 *>
-extern fn RLRayCollision raycast_quad(RLRay ray, RLVector3 p1, RLVector3 p2, RLVector3 p3, RLVector3 p4) @cname("R3D_RaycastQuad");
+extern fn RLRayCollision raycast_quad(RLRay ray, Vec3 p1, Vec3 p2, Vec3 p3, Vec3 p4) @cname("R3D_RaycastQuad");
 
 <*
  Cast a ray against an axis-aligned bounding box
@@ -308,7 +309,7 @@ extern fn RLRayCollision raycast_oriented_box(RLRay ray, R3DOrientedBox box) @cn
  @param radius : `sphere radius`
  @return `ray collision info (hit, distance, point, normal)`
 *>
-extern fn RLRayCollision raycast_sphere(RLRay ray, RLVector3 center, float radius) @cname("R3D_RaycastSphere");
+extern fn RLRayCollision raycast_sphere(RLRay ray, Vec3 center, float radius) @cname("R3D_RaycastSphere");
 
 <*
  Cast a ray against a capsule
@@ -327,7 +328,7 @@ extern fn RLRayCollision raycast_capsule(RLRay ray, R3DCapsule capsule) @cname("
  @param transform : `mesh world transform`
  @return `ray collision info (hit, distance, point, normal)`
 *>
-extern fn RLRayCollision raycast_mesh(RLRay ray, R3DMeshData mesh, RLMatrix transform) @cname("R3D_RaycastMesh");
+extern fn RLRayCollision raycast_mesh(RLRay ray, R3DMeshData mesh, Mat4 transform) @cname("R3D_RaycastMesh");
 
 <*
  Cast a ray against a model (tests all meshes)
@@ -337,7 +338,7 @@ extern fn RLRayCollision raycast_mesh(RLRay ray, R3DMeshData mesh, RLMatrix tran
  @param transform : `model world transform`
  @return `ray collision info for closest hit (hit=false if no mesh_data)`
 *>
-extern fn RLRayCollision raycast_model(RLRay ray, R3DModel model, RLMatrix transform) @cname("R3D_RaycastModel");
+extern fn RLRayCollision raycast_model(RLRay ray, R3DModel model, Mat4 transform) @cname("R3D_RaycastModel");
 
 <*
  Find closest point on line segment to given point
@@ -347,7 +348,7 @@ extern fn RLRayCollision raycast_model(RLRay ray, R3DModel model, RLMatrix trans
  @param end : `segment end`
  @return `closest point on segment [start, end]`
 *>
-extern fn RLVector3 closest_point_on_segment(RLVector3 point, RLVector3 start, RLVector3 end) @cname("R3D_ClosestPointOnSegment");
+extern fn Vec3 closest_point_on_segment(Vec3 point, Vec3 start, Vec3 end) @cname("R3D_ClosestPointOnSegment");
 
 <*
  Find closest point on triangle to given point
@@ -358,7 +359,7 @@ extern fn RLVector3 closest_point_on_segment(RLVector3 point, RLVector3 start, R
  @param c : `triangle vertex C`
  @return `closest point on triangle surface`
 *>
-extern fn RLVector3 closest_point_on_triangle(RLVector3 p, RLVector3 a, RLVector3 b, RLVector3 c) @cname("R3D_ClosestPointOnTriangle");
+extern fn Vec3 closest_point_on_triangle(Vec3 p, Vec3 a, Vec3 b, Vec3 c) @cname("R3D_ClosestPointOnTriangle");
 
 <*
  Find closest point on box surface to given point
@@ -367,4 +368,4 @@ extern fn RLVector3 closest_point_on_triangle(RLVector3 p, RLVector3 a, RLVector
  @param box : `bounding box`
  @return `closest point on/in box (clamped to box bounds)`
 *>
-extern fn RLVector3 closest_point_on_box(RLVector3 point, R3DBoundingBox box) @cname("R3D_ClosestPointOnBox");
+extern fn Vec3 closest_point_on_box(Vec3 point, R3DBoundingBox box) @cname("R3D_ClosestPointOnBox");

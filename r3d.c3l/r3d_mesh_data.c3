@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // ENUMS TYPES
@@ -107,7 +108,7 @@ extern fn bool is_mesh_data_valid(R3DMeshData mesh_data) @cname("R3D_IsMeshDataV
  @param front_dir : `direction vector defining the quad's front face and normal; this vector will be normalized internally`
  @return `generated quad mesh structure with proper normals, tangents, and UVs`
 *>
-extern fn R3DMeshData gen_mesh_data_quad(float width, float length, int res_x, int res_z, RLVector3 front_dir) @cname("R3D_GenMeshDataQuad");
+extern fn R3DMeshData gen_mesh_data_quad(float width, float length, int res_x, int res_z, Vec3 front_dir) @cname("R3D_GenMeshDataQuad");
 
 <*
  Generate a plane mesh with specified dimensions and resolution.
@@ -134,7 +135,7 @@ extern fn R3DMeshData gen_mesh_data_plane(float width, float length, int res_x, 
  @param front_dir : `direction vector defining the polygon's front face and normal; this vector will be normalized internally`
  @return `generated polygon mesh structure`
 *>
-extern fn R3DMeshData gen_mesh_data_poly(int sides, float radius, RLVector3 front_dir) @cname("R3D_GenMeshDataPoly");
+extern fn R3DMeshData gen_mesh_data_poly(int sides, float radius, Vec3 front_dir) @cname("R3D_GenMeshDataPoly");
 
 <*
  Generate a cube mesh with specified dimensions.
@@ -183,7 +184,7 @@ extern fn R3DMeshData gen_mesh_data_cube_ex(float width, float height, float len
  @param slope_normal : `normal vector of the cutting plane. The mesh keeps the portion of the cube in the direction opposite to this normal. Example: {-1, 0, 0} creates a ramp rising towards +X. {0, 1, 0} creates a wedge with the slope facing up. {-1.0, 1.0, 0} creates a 45° diagonal slope`
  @return `generated slope mesh structure`
 *>
-extern fn R3DMeshData gen_mesh_data_slope(float width, float height, float length, RLVector3 slope_normal) @cname("R3D_GenMeshDataSlope");
+extern fn R3DMeshData gen_mesh_data_slope(float width, float height, float length, Vec3 slope_normal) @cname("R3D_GenMeshDataSlope");
 
 <*
  Generate a sphere mesh with specified parameters.
@@ -294,7 +295,7 @@ extern fn R3DMeshData gen_mesh_data_knot(float radius, float size, int rad_seg, 
  @param size : `3D vector defining the terrain dimensions (width, max height, depth)`
  @return `generated heightmap terrain mesh structure`
 *>
-extern fn R3DMeshData gen_mesh_data_heightmap(RLImage heightmap, RLVector3 size) @cname("R3D_GenMeshDataHeightmap");
+extern fn R3DMeshData gen_mesh_data_heightmap(RLImage heightmap, Vec3 size) @cname("R3D_GenMeshDataHeightmap");
 
 <*
  Generate a voxel-style mesh from a cubicmap image.
@@ -307,7 +308,7 @@ extern fn R3DMeshData gen_mesh_data_heightmap(RLImage heightmap, RLVector3 size)
  @param cube_size : `3D vector defining the size of each individual cube`
  @return `generated cubicmap mesh structure`
 *>
-extern fn R3DMeshData gen_mesh_data_cubicmap(RLImage cubicmap, RLVector3 cube_size) @cname("R3D_GenMeshDataCubicmap");
+extern fn R3DMeshData gen_mesh_data_cubicmap(RLImage cubicmap, Vec3 cube_size) @cname("R3D_GenMeshDataCubicmap");
 
 <*
  Reserves memory for the specified number of vertices and indices.
@@ -366,7 +367,7 @@ extern fn void append_mesh_data(R3DMeshData* mesh_data, R3DVertex* vertices, int
  @param mesh_data : `target mesh data container`
  @param transform : `transformation matrix to apply`
 *>
-extern fn void transform_mesh_data(R3DMeshData* mesh_data, RLMatrix transform) @cname("R3D_TransformMeshData");
+extern fn void transform_mesh_data(R3DMeshData* mesh_data, Mat4 transform) @cname("R3D_TransformMeshData");
 
 <*
  Translates all vertices by a given offset.
@@ -374,7 +375,7 @@ extern fn void transform_mesh_data(R3DMeshData* mesh_data, RLMatrix transform) @
  @param mesh_data : `mesh data to modify`
  @param translation : `offset to apply to all vertex positions`
 *>
-extern fn void translate_mesh_data(R3DMeshData* mesh_data, RLVector3 translation) @cname("R3D_TranslateMeshData");
+extern fn void translate_mesh_data(R3DMeshData* mesh_data, Vec3 translation) @cname("R3D_TranslateMeshData");
 
 <*
  Rotates all vertices using a quaternion.
@@ -382,7 +383,7 @@ extern fn void translate_mesh_data(R3DMeshData* mesh_data, RLVector3 translation
  @param mesh_data : `mesh data to modify`
  @param rotation : `quaternion representing the rotation`
 *>
-extern fn void rotate_mesh_data(R3DMeshData* mesh_data, RLQuaternion rotation) @cname("R3D_RotateMeshData");
+extern fn void rotate_mesh_data(R3DMeshData* mesh_data, Quat rotation) @cname("R3D_RotateMeshData");
 
 <*
  Scales all vertices by given factors.
@@ -390,7 +391,7 @@ extern fn void rotate_mesh_data(R3DMeshData* mesh_data, RLQuaternion rotation) @
  @param mesh_data : `mesh data to modify`
  @param scale : `scaling factors for each axis`
 *>
-extern fn void scale_mesh_data(R3DMeshData* mesh_data, RLVector3 scale) @cname("R3D_ScaleMeshData");
+extern fn void scale_mesh_data(R3DMeshData* mesh_data, Vec3 scale) @cname("R3D_ScaleMeshData");
 
 <*
  Generates planar UV coordinates.
@@ -399,7 +400,7 @@ extern fn void scale_mesh_data(R3DMeshData* mesh_data, RLVector3 scale) @cname("
  @param uv_scale : `scaling factors for UV coordinates`
  @param axis : `axis along which to project the planar mapping`
 *>
-extern fn void gen_mesh_data_uvs_planar(R3DMeshData* mesh_data, RLVector2 uv_scale, RLVector3 axis) @cname("R3D_GenMeshDataUVsPlanar");
+extern fn void gen_mesh_data_uvs_planar(R3DMeshData* mesh_data, Vec2 uv_scale, Vec3 axis) @cname("R3D_GenMeshDataUVsPlanar");
 
 <*
  Generates spherical UV coordinates.

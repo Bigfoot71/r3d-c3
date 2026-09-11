@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCT TYPES
@@ -22,19 +23,19 @@ struct R3DProceduralSky
 {
     RLColor sky_top_color;          // Sky color at zenith
     RLColor sky_horizon_color;      // Sky color at horizon
-    float sky_horizon_curve;         // Gradient curve exponent (0.01 - 1.0, typical: 0.15)
-    float sky_energy;                // Sky brightness multiplier
+    float sky_horizon_curve;        // Gradient curve exponent (0.01 - 1.0, typical: 0.15)
+    float sky_energy;               // Sky brightness multiplier
 
     RLColor ground_bottom_color;    // Ground color at nadir
     RLColor ground_horizon_color;   // Ground color at horizon
-    float ground_horizon_curve;      // Gradient curve exponent (typical: 0.02)
-    float ground_energy;             // Ground brightness multiplier
+    float ground_horizon_curve;     // Gradient curve exponent (typical: 0.02)
+    float ground_energy;            // Ground brightness multiplier
 
-    RLVector3 sun_direction;        // Direction from which light comes (can take not normalized)
-    RLColor sun_color;               // Sun disk color
-    float sun_size;                  // Sun angular size in radians (real sun: ~0.0087 rad = 0.5°)
-    float sun_curve;                 // Sun edge softness exponent (typical: 0.15)
-    float sun_energy;                // Sun brightness multiplier
+    Vec3 sun_direction;             // Direction from which light comes (can take not normalized)
+    RLColor sun_color;              // Sun disk color
+    float sun_size;                 // Sun angular size in radians (real sun: ~0.0087 rad = 0.5°)
+    float sun_curve;                // Sun edge softness exponent (typical: 0.15)
+    float sun_energy;               // Sun brightness multiplier
 }
 
 // ========================================

@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCT TYPES
@@ -210,7 +211,7 @@ extern fn void push_probe(R3DProbe probe, bool update_probe) @cname("R3D_PushPro
  @param position : `world-space position`
  @param scale : `uniform scale`
 *>
-extern fn void draw_mesh(R3DMesh mesh, R3DMaterial material, RLVector3 position, float scale) @cname("R3D_DrawMesh");
+extern fn void draw_mesh(R3DMesh mesh, R3DMaterial material, Vec3 position, float scale) @cname("R3D_DrawMesh");
 
 <*
  Queues a mesh draw command with position, rotation and non-uniform scale.
@@ -223,7 +224,7 @@ extern fn void draw_mesh(R3DMesh mesh, R3DMaterial material, RLVector3 position,
  @param rotation : `orientation`
  @param scale : `non-uniform scale`
 *>
-extern fn void draw_mesh_ex(R3DMesh mesh, R3DMaterial material, RLVector3 position, RLQuaternion rotation, RLVector3 scale) @cname("R3D_DrawMeshEx");
+extern fn void draw_mesh_ex(R3DMesh mesh, R3DMaterial material, Vec3 position, Quat rotation, Vec3 scale) @cname("R3D_DrawMeshEx");
 
 <*
  Queues a mesh draw command using a full transform matrix.
@@ -234,7 +235,7 @@ extern fn void draw_mesh_ex(R3DMesh mesh, R3DMaterial material, RLVector3 positi
  @param material : `material to apply`
  @param transform : `full transform matrix`
 *>
-extern fn void draw_mesh_pro(R3DMesh mesh, R3DMaterial material, RLMatrix transform) @cname("R3D_DrawMeshPro");
+extern fn void draw_mesh_pro(R3DMesh mesh, R3DMaterial material, Mat4 transform) @cname("R3D_DrawMeshPro");
 
 <*
  Queues an instanced mesh draw command.
@@ -289,7 +290,7 @@ extern fn void draw_mesh_instanced_ex(R3DMesh mesh, R3DMaterial material, R3DIns
  @param count : `number of instances to draw`
  @param transform : `transform applied to all instances`
 *>
-extern fn void draw_mesh_instanced_pro(R3DMesh mesh, R3DMaterial material, R3DInstanceBuffer instances, int offset, int count, RLMatrix transform) @cname("R3D_DrawMeshInstancedPro");
+extern fn void draw_mesh_instanced_pro(R3DMesh mesh, R3DMaterial material, R3DInstanceBuffer instances, int offset, int count, Mat4 transform) @cname("R3D_DrawMeshInstancedPro");
 
 <*
  Queues a model draw command with position and uniform scale.
@@ -300,7 +301,7 @@ extern fn void draw_mesh_instanced_pro(R3DMesh mesh, R3DMaterial material, R3DIn
  @param position : `world-space position`
  @param scale : `uniform scale`
 *>
-extern fn void draw_model(R3DModel model, RLVector3 position, float scale) @cname("R3D_DrawModel");
+extern fn void draw_model(R3DModel model, Vec3 position, float scale) @cname("R3D_DrawModel");
 
 <*
  Queues a model draw command with position, rotation and non-uniform scale.
@@ -312,7 +313,7 @@ extern fn void draw_model(R3DModel model, RLVector3 position, float scale) @cnam
  @param rotation : `orientation`
  @param scale : `non-uniform scale`
 *>
-extern fn void draw_model_ex(R3DModel model, RLVector3 position, RLQuaternion rotation, RLVector3 scale) @cname("R3D_DrawModelEx");
+extern fn void draw_model_ex(R3DModel model, Vec3 position, Quat rotation, Vec3 scale) @cname("R3D_DrawModelEx");
 
 <*
  Queues a model draw command using a full transform matrix.
@@ -322,7 +323,7 @@ extern fn void draw_model_ex(R3DModel model, RLVector3 position, RLQuaternion ro
  @param model : `model to draw`
  @param transform : `full transform matrix`
 *>
-extern fn void draw_model_pro(R3DModel model, RLMatrix transform) @cname("R3D_DrawModelPro");
+extern fn void draw_model_pro(R3DModel model, Mat4 transform) @cname("R3D_DrawModelPro");
 
 <*
  Queues an instanced model draw command.
@@ -374,7 +375,7 @@ extern fn void draw_model_instanced_ex(R3DModel model, R3DInstanceBuffer instanc
  @param count : `number of instances to draw`
  @param transform : `transform applied to all instances`
 *>
-extern fn void draw_model_instanced_pro(R3DModel model, R3DInstanceBuffer instances, int offset, int count, RLMatrix transform) @cname("R3D_DrawModelInstancedPro");
+extern fn void draw_model_instanced_pro(R3DModel model, R3DInstanceBuffer instances, int offset, int count, Mat4 transform) @cname("R3D_DrawModelInstancedPro");
 
 <*
  Queues an animated model draw command.
@@ -388,7 +389,7 @@ extern fn void draw_model_instanced_pro(R3DModel model, R3DInstanceBuffer instan
  @param position : `world-space position`
  @param scale : `uniform scale`
 *>
-extern fn void draw_animated_model(R3DModel model, R3DAnimationPlayer player, RLVector3 position, float scale) @cname("R3D_DrawAnimatedModel");
+extern fn void draw_animated_model(R3DModel model, R3DAnimationPlayer player, Vec3 position, float scale) @cname("R3D_DrawAnimatedModel");
 
 <*
  Queues an animated model draw command with position, rotation and non-uniform scale.
@@ -403,7 +404,7 @@ extern fn void draw_animated_model(R3DModel model, R3DAnimationPlayer player, RL
  @param rotation : `orientation`
  @param scale : `non-uniform scale`
 *>
-extern fn void draw_animated_model_ex(R3DModel model, R3DAnimationPlayer player, RLVector3 position, RLQuaternion rotation, RLVector3 scale) @cname("R3D_DrawAnimatedModelEx");
+extern fn void draw_animated_model_ex(R3DModel model, R3DAnimationPlayer player, Vec3 position, Quat rotation, Vec3 scale) @cname("R3D_DrawAnimatedModelEx");
 
 <*
  Queues an animated model draw command using a full transform matrix.
@@ -414,7 +415,7 @@ extern fn void draw_animated_model_ex(R3DModel model, R3DAnimationPlayer player,
  @param player : `animation player providing the pose`
  @param transform : `full transform matrix`
 *>
-extern fn void draw_animated_model_pro(R3DModel model, R3DAnimationPlayer player, RLMatrix transform) @cname("R3D_DrawAnimatedModelPro");
+extern fn void draw_animated_model_pro(R3DModel model, R3DAnimationPlayer player, Mat4 transform) @cname("R3D_DrawAnimatedModelPro");
 
 <*
  Queues an instanced animated model draw command.
@@ -469,7 +470,7 @@ extern fn void draw_animated_model_instanced_ex(R3DModel model, R3DAnimationPlay
  @param count : `number of instances to draw`
  @param transform : `transform applied to all instances`
 *>
-extern fn void draw_animated_model_instanced_pro(R3DModel model, R3DAnimationPlayer player, R3DInstanceBuffer instances, int offset, int count, RLMatrix transform) @cname("R3D_DrawAnimatedModelInstancedPro");
+extern fn void draw_animated_model_instanced_pro(R3DModel model, R3DAnimationPlayer player, R3DInstanceBuffer instances, int offset, int count, Mat4 transform) @cname("R3D_DrawAnimatedModelInstancedPro");
 
 <*
  Queues a decal draw command with position and uniform scale.
@@ -480,7 +481,7 @@ extern fn void draw_animated_model_instanced_pro(R3DModel model, R3DAnimationPla
  @param position : `world-space position`
  @param scale : `uniform scale`
 *>
-extern fn void draw_decal(R3DDecal decal, RLVector3 position, float scale) @cname("R3D_DrawDecal");
+extern fn void draw_decal(R3DDecal decal, Vec3 position, float scale) @cname("R3D_DrawDecal");
 
 <*
  Queues a decal draw command with position, rotation and non-uniform scale.
@@ -492,7 +493,7 @@ extern fn void draw_decal(R3DDecal decal, RLVector3 position, float scale) @cnam
  @param rotation : `orientation`
  @param scale : `non-uniform scale`
 *>
-extern fn void draw_decal_ex(R3DDecal decal, RLVector3 position, RLQuaternion rotation, RLVector3 scale) @cname("R3D_DrawDecalEx");
+extern fn void draw_decal_ex(R3DDecal decal, Vec3 position, Quat rotation, Vec3 scale) @cname("R3D_DrawDecalEx");
 
 <*
  Queues a decal draw command using a full transform matrix.
@@ -502,7 +503,7 @@ extern fn void draw_decal_ex(R3DDecal decal, RLVector3 position, RLQuaternion ro
  @param decal : `decal to draw`
  @param transform : `full transform matrix`
 *>
-extern fn void draw_decal_pro(R3DDecal decal, RLMatrix transform) @cname("R3D_DrawDecalPro");
+extern fn void draw_decal_pro(R3DDecal decal, Mat4 transform) @cname("R3D_DrawDecalPro");
 
 <*
  Queues an instanced decal draw command.
@@ -554,4 +555,4 @@ extern fn void draw_decal_instanced_ex(R3DDecal decal, R3DInstanceBuffer instanc
  @param count : `number of instances to draw`
  @param transform : `transform applied to all instances`
 *>
-extern fn void draw_decal_instanced_pro(R3DDecal decal, R3DInstanceBuffer instances, int offset, int count, RLMatrix transform) @cname("R3D_DrawDecalInstancedPro");
+extern fn void draw_decal_instanced_pro(R3DDecal decal, R3DInstanceBuffer instances, int offset, int count, Mat4 transform) @cname("R3D_DrawDecalInstancedPro");

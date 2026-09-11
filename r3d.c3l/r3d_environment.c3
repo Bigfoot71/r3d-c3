@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // ENUMS TYPES
@@ -76,11 +77,11 @@ enum R3DTonemap : int
 *>
 struct R3DEnvBackground
 {
-    RLColor color;           // Background color when there is no skybox
-    float energy;            // Energy multiplier applied to background (skybox or color)
-    float sky_blur;          // Sky blur factor [0,1], based on mipmaps, very fast
-    R3DCubemap sky;          // Skybox asset (used if ID is non-zero)
-    RLQuaternion rotation;   // Skybox rotation (pitch, yaw, roll as quaternion)
+    RLColor color;      // Background color when there is no skybox
+    float energy;       // Energy multiplier applied to background (skybox or color)
+    float sky_blur;     // Sky blur factor [0,1], based on mipmaps, very fast
+    R3DCubemap sky;     // Skybox asset (used if ID is non-zero)
+    Quat rotation;      // Skybox rotation (pitch, yaw, roll as quaternion)
 }
 
 <*
@@ -88,9 +89,9 @@ struct R3DEnvBackground
 *>
 struct R3DEnvAmbient
 {
-    RLColor color;           // Ambient light color when there is no ambient map
-    float energy;            // Energy multiplier for ambient light (map or color)
-    R3DAmbientMap map;       // IBL environment map, can be generated from skybox
+    RLColor color;      // Ambient light color when there is no ambient map
+    float energy;       // Energy multiplier for ambient light (map or color)
+    R3DAmbientMap map;  // IBL environment map, can be generated from skybox
 }
 
 <*
@@ -100,12 +101,12 @@ struct R3DEnvAmbient
 *>
 struct R3DEnvSSAO
 {
-    int sample_count;     // Number of samples to compute SSAO (default: 16)
-    float intensity;      // Base occlusion strength multiplier (default: 1.0)
-    float power;          // Exponential falloff for sharper darkening (default: 1.0)
-    float radius;         // Sampling radius in world space (default: 1.0)
-    float bias;           // Depth bias to prevent self-occlusion artifacts, in world-space units (default: 0.03)
-    bool enabled;         // Enable/disable SSAO effect (default: false)
+    int sample_count;   // Number of samples to compute SSAO (default: 16)
+    float intensity;    // Base occlusion strength multiplier (default: 1.0)
+    float power;        // Exponential falloff for sharper darkening (default: 1.0)
+    float radius;       // Sampling radius in world space (default: 1.0)
+    float bias;         // Depth bias to prevent self-occlusion artifacts, in world-space units (default: 0.03)
+    bool enabled;       // Enable/disable SSAO effect (default: false)
 }
 
 <*

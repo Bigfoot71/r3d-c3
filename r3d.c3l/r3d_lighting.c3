@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // ENUMS TYPES
@@ -34,8 +35,8 @@ enum R3DLightType : int
 *>
 struct R3DLight
 {
-    RLVector3 position;     // Light position (spot/omni)
-    RLVector3 direction;    // Light direction (spot/dir)
+    Vec3 position;          // Light position (spot/omni)
+    Vec3 direction;         // Light direction (spot/dir)
     RLColor color;          // Light color
     float energy;           // Light intensity/brightness multiplier
     float specular;         // Specular reflection intensity multiplier
@@ -77,7 +78,7 @@ struct R3DShadowMap
  @param energy : `light intensity/brightness multiplier`
  @return `newly created directional light`
 *>
-extern fn R3DLight create_dir_light(RLVector3 dir, RLColor color, float energy) @cname("R3D_CreateDirLight");
+extern fn R3DLight create_dir_light(Vec3 dir, RLColor color, float energy) @cname("R3D_CreateDirLight");
 
 <*
  Creates a spot light, with default inner/outer cutoff angles of 22.5/45 degrees.
@@ -89,7 +90,7 @@ extern fn R3DLight create_dir_light(RLVector3 dir, RLColor color, float energy) 
  @param energy : `light intensity/brightness multiplier`
  @return `newly created spot light`
 *>
-extern fn R3DLight create_spot_light(RLVector3 pos, RLVector3 dir, float range, RLColor color, float energy) @cname("R3D_CreateSpotLight");
+extern fn R3DLight create_spot_light(Vec3 pos, Vec3 dir, float range, RLColor color, float energy) @cname("R3D_CreateSpotLight");
 
 <*
  Creates an omnidirectional (point) light.
@@ -100,7 +101,7 @@ extern fn R3DLight create_spot_light(RLVector3 pos, RLVector3 dir, float range, 
  @param energy : `light intensity/brightness multiplier`
  @return `newly created omni light`
 *>
-extern fn R3DLight create_omni_light(RLVector3 pos, float range, RLColor color, float energy) @cname("R3D_CreateOmniLight");
+extern fn R3DLight create_omni_light(Vec3 pos, float range, RLColor color, float energy) @cname("R3D_CreateOmniLight");
 
 // ----------------------------------------
 // LIGHTING: Shadow Functions

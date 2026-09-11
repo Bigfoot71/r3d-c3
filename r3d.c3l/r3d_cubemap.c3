@@ -7,7 +7,7 @@
  */
 module r3d;
 
-import raylib55;
+import raylib6;
 
 // ========================================
 // ENUM TYPES

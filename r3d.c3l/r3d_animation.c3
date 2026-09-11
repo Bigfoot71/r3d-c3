@@ -7,7 +7,8 @@
  */
 module r3d;
 
-import raylib55;
+import std::math;
+import raylib6;
 
 // ========================================
 // STRUCTS TYPES
@@ -22,7 +23,7 @@ import raylib55;
 struct R3DAnimationTrack
 {
     float* times;    // Keyframe times (sorted, in animation ticks).
-    void* values;    // Keyframe values (RLVector3 or RLQuaternion).
+    void* values;    // Keyframe values (Vec3 or Quat).
     int count;       // Number of keyframes.
 }
 
@@ -34,9 +35,9 @@ struct R3DAnimationTrack
 *>
 struct R3DAnimationChannel
 {
-    R3DAnimationTrack translation;  // Translation track (RLVector3).
-    R3DAnimationTrack rotation;     // Rotation track (RLQuaternion).
-    R3DAnimationTrack scale;        // Scale track (RLVector3).
+    R3DAnimationTrack translation;  // Translation track (Vec3).
+    R3DAnimationTrack rotation;     // Rotation track (Quat).
+    R3DAnimationTrack scale;        // Scale track (Vec3).
     int bone_index;                 // Index of the affected bone.
 }
 
