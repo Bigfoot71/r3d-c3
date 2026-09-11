@@ -21,7 +21,7 @@ your project's `lib/` directory.
 ## Quick Start
 
 ```c3
-import raylib55;
+import raylib6;
 import r3d;
 
 const SCREEN_W = 800;
