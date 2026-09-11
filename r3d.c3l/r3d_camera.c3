@@ -189,7 +189,7 @@ extern fn Mat4 get_camera_view_proj(R3DCamera camera, double aspect) @cname("R3D
  @param camera : `camera to move`
  @param delta : `displacement in world space`
 *>
-extern fn void move_camera(R3DCamera* camera, Vec3 delta) @cname("R3D_MoveCamera");
+extern fn void camera_move(R3DCamera* camera, Vec3 delta) @cname("R3D_CameraMove");
 
 <*
  Moves the camera in local space.
@@ -197,7 +197,7 @@ extern fn void move_camera(R3DCamera* camera, Vec3 delta) @cname("R3D_MoveCamera
  @param camera : `camera to move`
  @param delta : `displacement in local space`
 *>
-extern fn void move_camera_local(R3DCamera* camera, Vec3 delta) @cname("R3D_MoveCameraLocal");
+extern fn void camera_move_local(R3DCamera* camera, Vec3 delta) @cname("R3D_CameraMoveLocal");
 
 <*
  Rotates the camera using a quaternion.
