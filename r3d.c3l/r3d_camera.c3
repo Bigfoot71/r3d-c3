@@ -172,7 +172,7 @@ extern fn Mat4 get_camera_view(R3DCamera camera) @cname("R3D_GetCameraView");
  @param aspect : `viewport aspect ratio`
  @return `projection matrix`
 *>
-extern fn Mat4 get_camera_proj(R3DCamera camera, double aspect) @cname("R3D_GetCameraProj");
+extern fn Mat4 get_camera_projection(R3DCamera camera, double aspect) @cname("R3D_GetCameraProjection");
 
 <*
  Returns the combined view-projection matrix.
@@ -181,7 +181,7 @@ extern fn Mat4 get_camera_proj(R3DCamera camera, double aspect) @cname("R3D_GetC
  @param aspect : `viewport aspect ratio`
  @return `view-projection matrix`
 *>
-extern fn Mat4 get_camera_view_proj(R3DCamera camera, double aspect) @cname("R3D_GetCameraViewProj");
+extern fn Mat4 get_camera_view_projection(R3DCamera camera, double aspect) @cname("R3D_GetCameraViewProjection");
 
 <*
  Moves the camera in world space.
