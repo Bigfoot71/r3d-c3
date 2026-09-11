@@ -148,15 +148,26 @@ extern fn R3DInstanceBuffer load_instance_buffer_ex(int capacity, R3DInstanceLay
 extern fn void unload_instance_buffer(R3DInstanceBuffer buffer) @cname("R3D_UnloadInstanceBuffer");
 
 <*
- Grow the GPU buffers of an instance buffer to a new capacity.
+ Grow an instance buffer's capacity if needed.
 
- Only expands; if new_capacity <= buffer.capacity the call is a no-op.
- All attribute buffers present in buffer.flags are reallocated and
- if keep_data is true, their existing content is copied to the new
- buffers before the old ones are deleted.
+ No-op if min_capacity <= buffer.capacity. Otherwise calls
+ resize_instance_buffer with min_capacity.
+
+ @param buffer : `instance buffer to reserve capacity on (updated in place)`
+ @param min_capacity : `minimum capacity in number of instances`
+ @param keep_data : `if true, preserves existing instance data`
+*>
+extern fn void reserve_instance_buffer(R3DInstanceBuffer* buffer, int min_capacity, bool keep_data) @cname("R3D_ReserveInstanceBuffer");
+
+<*
+ Resize the GPU buffers of an instance buffer to an exact capacity.
+
+ Grows or shrinks every enabled attribute buffer to new_capacity. No-op if
+ new_capacity already equals the current capacity. If keep_data is true,
+ existing content is copied over, truncated if new_capacity is smaller.
 
  @param buffer : `instance buffer to resize (updated in place)`
- @param new_capacity : `desired minimum capacity in number of instances`
+ @param new_capacity : `exact new capacity in number of instances`
  @param keep_data : `if true, preserves existing instance data`
 *>
 extern fn void resize_instance_buffer(R3DInstanceBuffer* buffer, int new_capacity, bool keep_data) @cname("R3D_ResizeInstanceBuffer");
