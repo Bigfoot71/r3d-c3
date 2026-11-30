@@ -68,7 +68,18 @@ struct R3DPenetration
 extern fn R3DBoundingBox get_bounding_box(Vec3 center, Vec3 half_extents) @cname("R3D_GetBoundingBox");
 
 <*
- Compute an oriented bounding box from an AABB and transform.
+ Compute the axis-aligned bounding box of a transformed AABB.
+ The result fully contains the transformed box but may be larger.
+
+ @param aabb : `axis-aligned bounding box`
+ @param transform : `transform to apply`
+ @return `computed axis-aligned bounding box`
+*>
+extern fn R3DBoundingBox transform_bounding_box(R3DBoundingBox aabb, Mat4 transform) @cname("R3D_TransformBoundingBox");
+
+<*
+ Compute an oriented bounding box from a transformed AABB.
+ The axes are normalized and the scale is applied to the half-extents.
 
  @param aabb : `axis-aligned bounding box`
  @param transform : `transform to apply`
