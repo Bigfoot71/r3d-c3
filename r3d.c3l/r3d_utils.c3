@@ -52,9 +52,13 @@ extern fn RLTexture2D get_normal_texture() @cname("R3D_GetNormalTexture");
 
  You can find the decoding functions in 'shaders/include/math.glsl'.
 
+ The texture has the size of the viewport capacity, only the part
+ matching the last render size is valid.
+
+ @param viewport : `viewport to get the buffer from, null for the default one`
  @return `the normal buffer texture`
 *>
-extern fn RLTexture2D get_buffer_normal() @cname("R3D_GetBufferNormal");
+extern fn RLTexture2D get_buffer_normal(R3DViewport* viewport) @cname("R3D_GetBufferNormal");
 
 <*
  Retrieves the final depth buffer.
@@ -65,9 +69,13 @@ extern fn RLTexture2D get_buffer_normal() @cname("R3D_GetBufferNormal");
  The texture is intended for post-processing effects outside of R3D
  that require access to linear depth information.
 
+ The texture has the size of the viewport capacity, only the part
+ matching the last render size is valid.
+
+ @param viewport : `viewport to get the buffer from, null for the default one`
  @return `the final depth buffer texture (R16, linear depth)`
 *>
-extern fn RLTexture2D get_buffer_depth() @cname("R3D_GetBufferDepth");
+extern fn RLTexture2D get_buffer_depth(R3DViewport* viewport) @cname("R3D_GetBufferDepth");
 
 // ----------------------------------------
 // UTILS: Camera Matrices Retrieval Functions

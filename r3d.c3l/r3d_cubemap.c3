@@ -41,7 +41,6 @@ enum R3DCubemapLayout : int
 struct R3DCubemap
 {
     uint texture;
-    uint fbo;
     int size;
 }
 

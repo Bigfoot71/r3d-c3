@@ -27,7 +27,6 @@ enum R3DHint : int
     MESH_INDEX_BUFFER_CAPACITY,     // Initial index capacity of the global EBO. Default: 131'072
     MESH_STREAMING_CAPACITY,        // Initial capacity for tracking freed mesh slots, relevant only for meshes loaded/unloaded at runtime. Default: 128
     DRAW_CALL_CAPACITY,             // Initial capacity of the CPU-side draw call list. Default: 1024
-    FORWARD_LIGHT_PER_MESH,         // Max lights per mesh in forward pass. Default: 16
     PROBE_ILLUMINATION_MAX_ACTIVE,  // Max illumination probes rendered simultaneously. Default: 32
     PROBE_REFLECTION_MAX_ACTIVE,    // Max reflection probes rendered simultaneously. Default: 8
     SHADOW_DIR_SIZE,                // Directional light shadow map size (px). Default: 4096
@@ -35,91 +34,9 @@ enum R3DHint : int
     SHADOW_OMNI_SIZE,               // Omni light shadow map size (px). Default: 2048
     IBL_IRRADIANCE_SIZE,            // Irradiance cubemap face size, shared by ambient IBL and probes (px). Default: 32
     IBL_PREFILTER_SIZE,             // Prefiltered cubemap face size, shared by ambient IBL and probes (px). Default: 128
+    DEFAULT_VIEWPORT_WIDTH,         // Capacity width of the default viewport (px), 0 = largest monitor. Default: 0
+    DEFAULT_VIEWPORT_HEIGHT,        // Capacity height of the default viewport (px), 0 = largest monitor. Default: 0
     COUNT,                          // Sentinel, not a valid hint
-}
-
-<*
- Anti-aliasing modes used during rendering.
-
- Anti-aliasing reduces visible jagged edges (aliasing artifacts)
- in the final rendered image.
-*>
-enum R3DAntiAliasingMode : int
-{
-    NONE,   // No anti-aliasing. Best performance, visible jagged edges.
-    FXAA,   // Fast Approximate AA. Smooths edges efficiently but may appear blurry.
-    SMAA,   // Subpixel Morphological AA. Sharper than FXAA, moderate performance cost.
-}
-
-<*
- Quality presets for anti-aliasing.
-
- Presets adjust internal algorithm parameters (e.g. edge detection,
- search steps, thresholds). Higher presets increase quality and GPU cost.
-*>
-enum R3DAntiAliasingPreset : int
-{
-    LOW,      // Performance-oriented preset with reduced quality.
-    MEDIUM,   // Balanced quality/performance preset.
-    HIGH,     // High quality preset with increased GPU cost.
-    ULTRA,    // Maximum quality preset, highest performance cost.
-    COUNT,    // Number of presets (not a valid preset value).
-}
-
-<*
- Aspect ratio handling modes for rendering.
-*>
-enum R3DAspectMode : int
-{
-    EXPAND, // Expands the rendered output to fully fill the target (render texture or window).
-    KEEP,   // Preserves the target's aspect ratio without distortion, adding empty gaps if necessary.
-}
-
-<*
- Upscaling/filtering methods for rendering output.
-
- Upscale mode to apply when the output window is larger than the internal render resolution.
-*>
-enum R3DUpscaleMode : int
-{
-    NEAREST,    // Nearest-neighbor upscaling: very fast, but produces blocky pixels.
-    LINEAR,     // Bilinear upscaling: very fast, smoother than nearest, but can appear blurry.
-    BICUBIC,    // Bicubic upscaling: slower, smoother, and less blurry than linear.
-    LANCZOS,    // Lanczos-2 upscaling: preserves more fine details, but is the most expensive.
-}
-
-<*
- Downscaling/filtering methods for rendering output.
-
- Downscale mode to apply when the output window is smaller than the internal render resolution.
-*>
-enum R3DDownscaleMode : int
-{
-    NEAREST,    // Nearest-neighbor downscaling: very fast, but produces aliasing.
-    LINEAR,     // Bilinear filtering. Fast, may show moire on high-frequency content.
-    RGSS,       // 4-sample supersampling. Reduces aliasing and moire, low cost. Recommended default.
-    PDSS,       // 16-sample supersampling. Better color accuracy than RGSS, higher cost.
-}
-
-<*
- Defines the buffer to output (render texture or window).
-
- Nothing will be output if the requested target has not been created / used.
-*>
-enum R3DOutputMode : int
-{
-    SCENE,
-    ALBEDO,
-    NORMAL,
-    ORM,
-    RADIANCE,
-    SPECULAR,
-    SSAO,
-    SSIL,
-    SSGI,
-    SSR,
-    BLOOM,
-    DOF,
 }
 
 // ========================================
@@ -147,13 +64,12 @@ extern fn int get_hint(R3DHint hint) @cname("R3D_GetHint");
 <*
  Initializes the rendering engine.
 
- This function sets up the internal rendering system with the provided resolution.
+ Creates the default viewport, whose capacity is the size of the largest
+ monitor unless overridden with the DEFAULT_VIEWPORT_* hints.
 
- @param res_width : `width of the internal resolution`
- @param res_height : `height of the internal resolution`
  @return `true if the initialization is successful`
 *>
-extern fn bool init(int res_width, int res_height) @cname("R3D_Init");
+extern fn bool init() @cname("R3D_Init");
 
 <*
  Closes the rendering engine and deallocates all resources.
@@ -162,124 +78,6 @@ extern fn bool init(int res_width, int res_height) @cname("R3D_Init");
  including the resources associated with the created lights.
 *>
 extern fn void close() @cname("R3D_Close");
-
-<*
- Gets the current internal resolution.
-
- This function retrieves the current internal resolution being used by the
- rendering engine.
-
- @param width : `pointer to store the width of the internal resolution`
- @param height : `pointer to store the height of the internal resolution`
-*>
-extern fn void get_resolution(int* width, int* height) @cname("R3D_GetResolution");
-
-<*
- Sets the internal rendering resolution.
-
- Reallocates all internal render targets to the new resolution.
- This operation may cause a stall, this is acceptable when called
- infrequently (like window resize events), but should never be called per-frame.
-
- @param width : `new internal width in pixels`
- @param height : `new internal height in pixels`
-*>
-extern fn void set_resolution(int width, int height) @cname("R3D_SetResolution");
-
-<*
- Retrieves the current anti-aliasing mode used for rendering.
-
- @return `the currently active R3DAntiAliasingMode`
-*>
-extern fn R3DAntiAliasingMode get_anti_aliasing_mode() @cname("R3D_GetAntiAliasingMode");
-
-<*
- Sets the anti-aliasing mode for rendering.
-
- The new mode takes effect on subsequent frames.
-
- If the mode is invalid, no AA will be applied.
-
- @param mode : `the desired R3DAntiAliasingMode`
-*>
-extern fn void set_anti_aliasing_mode(R3DAntiAliasingMode mode) @cname("R3D_SetAntiAliasingMode");
-
-<*
- Retrieves the current anti-aliasing quality preset.
-
- @return `the currently active R3DAntiAliasingPreset`
-*>
-extern fn R3DAntiAliasingPreset get_anti_aliasing_preset() @cname("R3D_GetAntiAliasingPreset");
-
-<*
- Sets the anti-aliasing quality preset.
-
- Changing the preset triggers an internal shader recompilation.
- Compiled variants are cached and reused if the preset is set again.
-
- The preset will be a clamp between low and ultra.
-
- @param preset : `the desired R3DAntiAliasingPreset`
-*>
-extern fn void set_anti_aliasing_preset(R3DAntiAliasingPreset preset) @cname("R3D_SetAntiAliasingPreset");
-
-<*
- Retrieves the current aspect ratio handling mode.
-
- @return `the currently active R3DAspectMode`
-*>
-extern fn R3DAspectMode get_aspect_mode() @cname("R3D_GetAspectMode");
-
-<*
- Sets the aspect ratio handling mode for rendering.
-
- @param mode : `the desired R3DAspectMode`
-*>
-extern fn void set_aspect_mode(R3DAspectMode mode) @cname("R3D_SetAspectMode");
-
-<*
- Retrieves the current upscaling/filtering method.
-
- @return `the currently active R3DUpscaleMode`
-*>
-extern fn R3DUpscaleMode get_upscale_mode() @cname("R3D_GetUpscaleMode");
-
-<*
- Sets the upscaling/filtering method for rendering output.
-
- @param mode : `the desired R3DUpscaleMode`
-*>
-extern fn void set_upscale_mode(R3DUpscaleMode mode) @cname("R3D_SetUpscaleMode");
-
-<*
- Retrieves the current downscaling mode used for rendering.
-
- @return `the currently active R3DDownscaleMode`
-*>
-extern fn R3DDownscaleMode get_downscale_mode() @cname("R3D_GetDownscaleMode");
-
-<*
- Sets the downscaling mode for rendering output.
-
- @param mode : `the desired R3DDownscaleMode`
-*>
-extern fn void set_downscale_mode(R3DDownscaleMode mode) @cname("R3D_SetDownscaleMode");
-
-<*
- Gets the current output mode.
-
- @return `the currently active R3DOutputMode`
-*>
-extern fn R3DOutputMode get_output_mode() @cname("R3D_GetOutputMode");
-
-<*
- Sets the output mode for rendering.
-
- Nothing will be output if the requested target has not been created / used.
-
- @param mode : `the R3DOutputMode to use`
-*>
-extern fn void set_output_mode(R3DOutputMode mode) @cname("R3D_SetOutputMode");
 
 <*
  Sets the default texture filtering mode.

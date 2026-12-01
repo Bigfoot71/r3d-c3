@@ -11,28 +11,6 @@ import std::math;
 import raylib6;
 
 // ========================================
-// STRUCT TYPES
-// ========================================
-
-<*
- Describes an R3D rendering view.
-
- A view defines the camera and output area used for a single rendering
- session. It combines an R3D camera, an optional render target and an optional
- viewport inside that target.
-
- If `target` is zero-initialized, rendering is directed to the default
- framebuffer. If `viewport.width` or `viewport.height` is less than or equal
- to zero, the full target size is used.
-*>
-struct R3DView
-{
-    R3DCamera camera;          // Camera used for this view.
-    RLRenderTexture target;    // Render target. Zero-initialized means screen/backbuffer.
-    RLRectangle viewport;      // Viewport inside the target. If width or height <= 0, the full target is used.
-}
-
-// ========================================
 // C3 MACROS
 // ========================================
 
@@ -64,18 +42,16 @@ macro void @rendering_ex(R3DCamera camera ;@body)
 }
 
 <*
- Begins an advanced rendering session using the given R3D view descriptor,
- then calls [block].
-
+ Begins a rendering session with full control over the output, then calls [block].
  Rendering will end after [block] has finished.
 
- The view descriptor specifies the camera, render target and viewport, allowing
- render-to-texture workflows, custom viewports, multipass rendering, editor
- views, minimaps, probes and other advanced use cases.
+ The scene is rendered into the given viewport (null for the default one), then
+ presented into `output_rect` of `target` (zero-initialized for the default framebuffer,
+ zero width or height for the whole target).
 *>
-macro void @rendering_pro(R3DView view ;@body)
+macro void @rendering_pro(R3DViewport* viewport, R3DCamera camera, RLRenderTexture target, RLRectangle output_rect ;@body)
 {
-	begin_pro(view);
+	begin_pro(viewport, camera, target, output_rect);
 	defer end();
 	@body();
 }
@@ -110,23 +86,20 @@ extern fn void begin(RLCamera3D camera) @cname("R3D_Begin");
 extern fn void begin_ex(R3DCamera camera) @cname("R3D_BeginEx");
 
 <*
- Begins a rendering session using a complete R3D view descriptor.
+ Begins a rendering session with full control over the output.
 
- This is the advanced entry point. It allows the caller to specify the camera,
- render target and viewport used for the rendering session.
+ The camera is used as-is, including its near/far clipping planes and layer mask.
 
- The view camera is used as-is, including its near/far clipping planes and
- layer mask. If the camera was created from a raylib Camera3D using
- `camera_from_rl()`, its near/far planes come from the current rlgl culling
- distances because raylib cameras do not store those values directly.
+ The scene is rendered into the given viewport, at a render size derived from
+ the output rectangle and the viewport settings, then presented into
+ `output_rect` of `target` during end().
 
- Use this function for render-to-texture workflows, custom viewports,
- multipass rendering, editor views, minimaps, probes or any case where the
- default framebuffer is not enough.
-
- @param view : `view descriptor used to render the scene`
+ @param viewport : `viewport to render with, null for the default one`
+ @param camera : `camera used to render the scene`
+ @param target : `render target, zero-initialized for the default framebuffer`
+ @param output_rect : `area of the target to present into (top-left origin), zero width or height for the whole target`
 *>
-extern fn void begin_pro(R3DView view) @cname("R3D_BeginPro");
+extern fn void begin_pro(R3DViewport* viewport, R3DCamera camera, RLRenderTexture target, RLRectangle output_rect) @cname("R3D_BeginPro");
 
 <*
  Ends the current rendering session.
@@ -139,20 +112,24 @@ extern fn void begin_pro(R3DView view) @cname("R3D_BeginPro");
 extern fn void end() @cname("R3D_End");
 
 <*
- Begins a clustered draw pass.
+ Begins a cluster of draw calls.
 
- All draw calls submitted in this pass are first tested against the
- cluster AABB. If the cluster fails the scene/shadow frustum test,
- none of the contained objects are tested or drawn.
+ All draw calls submitted until the matching end_cluster() are first
+ tested against the cluster AABB. If the cluster fails the scene/shadow
+ frustum test, none of the contained objects are tested or drawn.
 
- @param aabb : `bounding box used as the cluster-level frustum test`
+ Clusters can be nested: a cluster is only tested when its parent is
+ visible, so a hierarchy culls large parts of a scene in a few tests.
+ Instanced draws have no bounds of their own, a cluster is the way to cull them.
+
+ @param aabb : `world space bounds of the cluster, a zero AABB is never culled`
 *>
 extern fn void begin_cluster(RLBoundingBox aabb) @cname("R3D_BeginCluster");
 
 <*
- Ends the current clustered draw pass.
+ Ends the current cluster.
 
- Stops submitting draw calls to the active cluster.
+ The following draw calls belong to the parent cluster, if any.
 *>
 extern fn void end_cluster() @cname("R3D_EndCluster");
 

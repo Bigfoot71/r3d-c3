@@ -173,10 +173,10 @@ struct R3DEnvFog
 <*
  Volumetric fog effect settings.
 *>
-struct R3DVolumetricFog
+struct R3DEnvVolumetricFog
 {
     float scattering_density;   // Light scattering thickness; higher = more visible light rays (default: 0.01)
-    float absortion_density;    // Light absorption thickness; higher = darker scene (default: 0.03)
+    float absorption_density;   // Light absorption thickness; higher = darker scene (default: 0.03)
     RLColor scattering_color;   // Tint color of scattered light rays (default: WHITE)
     float anisotropy;           // Scattering direction: 0 = uniform, >0 = forward (haze), <0 = backward (default: 0.5)
     RLColor emission_color;     // Color emitted by the fog regardless of lighting (default: WHITE)
@@ -224,10 +224,8 @@ struct R3DEnvBloom
  faster toward bright scenes than toward dark scenes,
  as dark adaptation is slower.
 
- Current implementation keeps a single temporal history. Enabling
- auto exposure for multiple scene passes in the same frame, or across
- different scenes, may produce incorrect adaptation. For now, use it only on
- one continuous begin/end scene render path.
+ NOTE: The adaptation history is kept per viewport: render a viewport using
+ auto exposure at most once per frame.
 *>
 struct R3DEnvAutoExposure
 {
@@ -256,7 +254,7 @@ struct R3DEnvTonemap
 
  Final color correction applied after all other effects.
 *>
-struct R3DEnvColor
+struct R3DEnvColorGrading
 {
     float brightness;    // Overall brightness multiplier (default: 1.0)
     float contrast;      // Contrast between dark and bright areas (default: 1.0)
@@ -267,7 +265,7 @@ struct R3DEnvColor
  Complete environment configuration structure.
 
  Contains all rendering environment parameters: background, lighting, and post-processing effects.
- Initialize with ENVIRONMENT_BASE for default values.
+ Each viewport has its own environment, initialized with ENVIRONMENT_BASE.
 *>
 struct R3DEnvironment
 {
@@ -278,12 +276,12 @@ struct R3DEnvironment
     R3DEnvSSGI         ssgi;            // Screen space global illumination
     R3DEnvSSR          ssr;             // Screen space reflections
     R3DEnvFog          fog;             // Atmospheric fog
-    R3DVolumetricFog   volumetric_fog;  // Volumetric fog
+    R3DEnvVolumetricFog volumetric_fog; // Volumetric fog
     R3DEnvDoF          dof;             // Depth of field focus effect
     R3DEnvBloom        bloom;           // Bloom glow effect
     R3DEnvAutoExposure auto_exposure;   // Auto exposure effect
     R3DEnvTonemap      tonemap;         // HDR tone mapping
-    R3DEnvColor        color;           // Color grading adjustments
+    R3DEnvColorGrading color_grading;   // Color grading adjustments
 }
 
 // ========================================
@@ -291,108 +289,174 @@ struct R3DEnvironment
 // ========================================
 
 <*
+ Default background: gray color, no sky.
+*>
+const R3DEnvBackground ENV_BACKGROUND_BASE = {
+    .color    = rl::GRAY,
+    .energy   = 1.0f,
+    .sky_blur = 0.0f,
+    .sky      = {},
+    .rotation = { 0.0f, 0.0f, 0.0f, 1.0f },
+};
+
+<*
+ Default ambient light: black, no ambient map.
+*>
+const R3DEnvAmbient ENV_AMBIENT_BASE = {
+    .color  = rl::BLACK,
+    .energy = 1.0f,
+    .map    = {},
+};
+
+<*
+ Default SSAO settings, disabled.
+*>
+const R3DEnvSSAO ENV_SSAO_BASE = {
+    .sample_count = 16,
+    .intensity    = 1.0f,
+    .power        = 1.0f,
+    .radius       = 1.0f,
+    .bias         = 0.03f,
+    .enabled      = false,
+};
+
+<*
+ Default SSIL settings, disabled.
+*>
+const R3DEnvSSIL ENV_SSIL_BASE = {
+    .sample_count = 16,
+    .gi_intensity = 1.0f,
+    .ao_intensity = 1.0f,
+    .ao_power     = 1.0f,
+    .radius       = 4.0f,
+    .bias         = 0.03f,
+    .enabled      = false,
+};
+
+<*
+ Default SSGI settings, disabled.
+*>
+const R3DEnvSSGI ENV_SSGI_BASE = {
+    .slice_count      = 4,
+    .edge_fade        = 0.1f,
+    .distance_falloff = 1.0f,
+    .normal_rejection = 0.0f,
+    .intensity        = 1.0f,
+    .denoise_steps    = 4,
+    .enabled          = false,
+};
+
+<*
+ Default SSR settings, disabled.
+*>
+const R3DEnvSSR ENV_SSR_BASE = {
+    .max_iterations = 64,
+    .thickness      = 0.5f,
+    .edge_fade      = 0.25f,
+    .enabled        = false,
+};
+
+<*
+ Default fog settings, disabled.
+*>
+const R3DEnvFog ENV_FOG_BASE = {
+    .mode       = DISABLED,
+    .color      = rl::WHITE,
+    .start      = 1.0f,
+    .end        = 50.0f,
+    .density    = 0.05f,
+    .sky_affect = 0.5f,
+};
+
+<*
+ Default volumetric fog settings, disabled.
+*>
+const R3DEnvVolumetricFog ENV_VOLUMETRIC_FOG_BASE = {
+    .scattering_density = 0.01f,
+    .absorption_density = 0.03f,
+    .scattering_color   = rl::WHITE,
+    .anisotropy         = 0.5f,
+    .emission_color     = rl::WHITE,
+    .emission_energy    = 0.0f,
+    .sky_affect         = 0.5f,
+    .length             = 50.0f,
+    .step_size          = 1.0f,
+    .enabled            = false,
+};
+
+<*
+ Default depth of field settings, disabled.
+*>
+const R3DEnvDoF ENV_DOF_BASE = {
+    .mode          = DISABLED,
+    .focus_point   = 10.0f,
+    .focus_scale   = 1.0f,
+    .near_scale    = 1.0f,
+    .max_blur_size = 20.0f,
+};
+
+<*
+ Default bloom settings, disabled.
+*>
+const R3DEnvBloom ENV_BLOOM_BASE = {
+    .mode           = DISABLED,
+    .levels         = 0.5f,
+    .intensity      = 0.05f,
+    .threshold      = 0.0f,
+    .soft_threshold = 0.5f,
+    .filter_radius  = 1.0f,
+};
+
+<*
+ Default auto exposure settings, disabled.
+*>
+const R3DEnvAutoExposure ENV_AUTO_EXPOSURE_BASE = {
+    .min_ev                = -1.0f,
+    .max_ev                =  1.0f,
+    .exposure_compensation = 0.0f,
+    .adaptation_to_bright  = 0.5f,
+    .adaptation_to_dark    = 1.0f,
+    .enabled               = false,
+};
+
+<*
+ Default tone mapping: linear, exposure 1.
+*>
+const R3DEnvTonemap ENV_TONEMAP_BASE = {
+    .mode     = LINEAR,
+    .exposure = 1.0f,
+    .white    = 1.0f,
+};
+
+<*
+ Default color grading: neutral.
+*>
+const R3DEnvColorGrading ENV_COLOR_GRADING_BASE = {
+    .brightness = 1.0f,
+    .contrast   = 1.0f,
+    .saturation = 1.0f,
+};
+
+<*
  Default environment configuration.
 
- Initializes an R3DEnvironment structure with sensible default values for all
- rendering parameters. Use this as a starting point for custom configurations.
+ Every effect at its default value, used by new viewports.
+ Use this as a starting point for custom configurations.
 *>
 const R3DEnvironment ENVIRONMENT_BASE = {
-    .background = {
-        .color    = rl::GRAY,
-        .energy   = 1.0f,
-        .sky_blur = 0.0f,
-        .sky      = {},
-        .rotation = { 0.0f, 0.0f, 0.0f, 1.0f },
-    },
-    .ambient = {
-        .color  = rl::BLACK,
-        .energy = 1.0f,
-        .map    = {},
-    },
-    .ssao = {
-        .sample_count = 16,
-        .intensity    = 1.0f,
-        .power        = 1.0f,
-        .radius       = 1.0f,
-        .bias         = 0.03f,
-        .enabled      = false,
-    },
-    .ssil = {
-        .sample_count = 16,
-        .gi_intensity = 1.0f,
-        .ao_intensity = 1.0f,
-        .ao_power     = 1.0f,
-        .radius       = 4.0f,
-        .bias         = 0.03f,
-        .enabled      = false,
-    },
-    .ssgi = {
-        .slice_count      = 4,
-        .edge_fade        = 0.1f,
-        .distance_falloff = 1.0f,
-        .normal_rejection = 0.0f,
-        .intensity        = 1.0f,
-        .denoise_steps    = 4,
-        .enabled          = false,
-    },
-    .ssr = {
-        .max_iterations = 64,
-        .thickness      = 0.5f,
-        .edge_fade      = 0.25f,
-        .enabled        = false,
-    },
-    .fog = {
-        .mode       = DISABLED,
-        .color      = rl::WHITE,
-        .start      = 1.0f,
-        .end        = 50.0f,
-        .density    = 0.05f,
-        .sky_affect = 0.5f,
-    },
-    .volumetric_fog = {
-        .scattering_density = 0.01f,
-        .absortion_density  = 0.03f,
-        .scattering_color   = rl::WHITE,
-        .anisotropy         = 0.5f,
-        .emission_color     = rl::WHITE,
-        .emission_energy    = 0.0f,
-        .sky_affect         = 0.5f,
-        .length             = 50.0f,
-        .step_size          = 1.0f,
-        .enabled            = false,
-    },
-    .dof = {
-        .mode          = DISABLED,
-        .focus_point   = 10.0f,
-        .focus_scale   = 1.0f,
-        .near_scale    = 1.0f,
-        .max_blur_size = 20.0f,
-    },
-    .bloom = {
-        .mode           = DISABLED,
-        .levels         = 0.5f,
-        .intensity      = 0.05f,
-        .threshold      = 0.0f,
-        .soft_threshold = 0.5f,
-        .filter_radius  = 1.0f,
-    },
-    .auto_exposure = {
-        .min_ev                 = -1.0f,
-        .max_ev                 =  1.0f,
-        .exposure_compensation  = 0.0f,
-        .adaptation_to_bright   = 0.5f,
-        .adaptation_to_dark     = 1.0f,
-    },
-    .tonemap = {
-        .mode     = LINEAR,
-        .exposure = 1.0f,
-        .white    = 1.0f,
-    },
-    .color = {
-        .brightness = 1.0f,
-        .contrast   = 1.0f,
-        .saturation = 1.0f,
-    },
+    .background     = ENV_BACKGROUND_BASE,
+    .ambient        = ENV_AMBIENT_BASE,
+    .ssao           = ENV_SSAO_BASE,
+    .ssil           = ENV_SSIL_BASE,
+    .ssgi           = ENV_SSGI_BASE,
+    .ssr            = ENV_SSR_BASE,
+    .fog            = ENV_FOG_BASE,
+    .volumetric_fog = ENV_VOLUMETRIC_FOG_BASE,
+    .dof            = ENV_DOF_BASE,
+    .bloom          = ENV_BLOOM_BASE,
+    .auto_exposure  = ENV_AUTO_EXPOSURE_BASE,
+    .tonemap        = ENV_TONEMAP_BASE,
+    .color_grading  = ENV_COLOR_GRADING_BASE,
 };
 
 // ========================================
@@ -400,21 +464,227 @@ const R3DEnvironment ENVIRONMENT_BASE = {
 // ========================================
 
 <*
- Retrieves a pointer to the current environment configuration.
+ Returns the environment of a viewport, for direct read/write access.
 
- Provides direct read/write access to environment settings.
- Modifications take effect immediately.
+ Changes apply to the next renders of this viewport.
 
- @return `pointer to the active R3DEnvironment structure`
+ @param viewport : `viewport to access, null for the default one`
+ @return `pointer to the R3DEnvironment of the viewport`
 *>
-extern fn R3DEnvironment* get_environment() @cname("R3D_GetEnvironment");
+extern fn R3DEnvironment* get_environment(R3DViewport* viewport) @cname("R3D_GetEnvironment");
 
 <*
- Replaces the entire environment configuration.
+ Replaces the whole environment of a viewport.
 
- Copies all settings from the provided structure to the active environment.
- Useful for switching between presets or restoring saved states.
-
- @param env : `pointer to the R3DEnvironment structure to copy from`
+ @param viewport : `viewport to configure, null for the default one`
+ @param env : `environment to copy, ignored if null`
 *>
-extern fn void set_environment(R3DEnvironment* env) @cname("R3D_SetEnvironment");
+extern fn void set_environment(R3DViewport* viewport, R3DEnvironment* env) @cname("R3D_SetEnvironment");
+
+<*
+ Returns the background and skybox settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the background and skybox settings`
+*>
+extern fn R3DEnvBackground get_background(R3DViewport* viewport) @cname("R3D_GetBackground");
+
+<*
+ Sets the background and skybox settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param background : `the background and skybox settings`
+*>
+extern fn void set_background(R3DViewport* viewport, R3DEnvBackground background) @cname("R3D_SetBackground");
+
+<*
+ Returns the ambient lighting settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the ambient lighting settings`
+*>
+extern fn R3DEnvAmbient get_ambient(R3DViewport* viewport) @cname("R3D_GetAmbient");
+
+<*
+ Sets the ambient lighting settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param ambient : `the ambient lighting settings`
+*>
+extern fn void set_ambient(R3DViewport* viewport, R3DEnvAmbient ambient) @cname("R3D_SetAmbient");
+
+<*
+ Returns the screen space ambient occlusion settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the screen space ambient occlusion settings`
+*>
+extern fn R3DEnvSSAO get_ssao(R3DViewport* viewport) @cname("R3D_GetSSAO");
+
+<*
+ Sets the screen space ambient occlusion settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param ssao : `the screen space ambient occlusion settings`
+*>
+extern fn void set_ssao(R3DViewport* viewport, R3DEnvSSAO ssao) @cname("R3D_SetSSAO");
+
+<*
+ Returns the screen space indirect lighting settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the screen space indirect lighting settings`
+*>
+extern fn R3DEnvSSIL get_ssil(R3DViewport* viewport) @cname("R3D_GetSSIL");
+
+<*
+ Sets the screen space indirect lighting settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param ssil : `the screen space indirect lighting settings`
+*>
+extern fn void set_ssil(R3DViewport* viewport, R3DEnvSSIL ssil) @cname("R3D_SetSSIL");
+
+<*
+ Returns the screen space global illumination settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the screen space global illumination settings`
+*>
+extern fn R3DEnvSSGI get_ssgi(R3DViewport* viewport) @cname("R3D_GetSSGI");
+
+<*
+ Sets the screen space global illumination settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param ssgi : `the screen space global illumination settings`
+*>
+extern fn void set_ssgi(R3DViewport* viewport, R3DEnvSSGI ssgi) @cname("R3D_SetSSGI");
+
+<*
+ Returns the screen space reflections settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the screen space reflections settings`
+*>
+extern fn R3DEnvSSR get_ssr(R3DViewport* viewport) @cname("R3D_GetSSR");
+
+<*
+ Sets the screen space reflections settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param ssr : `the screen space reflections settings`
+*>
+extern fn void set_ssr(R3DViewport* viewport, R3DEnvSSR ssr) @cname("R3D_SetSSR");
+
+<*
+ Returns the fog settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the fog settings`
+*>
+extern fn R3DEnvFog get_fog(R3DViewport* viewport) @cname("R3D_GetFog");
+
+<*
+ Sets the fog settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param fog : `the fog settings`
+*>
+extern fn void set_fog(R3DViewport* viewport, R3DEnvFog fog) @cname("R3D_SetFog");
+
+<*
+ Returns the volumetric fog settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the volumetric fog settings`
+*>
+extern fn R3DEnvVolumetricFog get_volumetric_fog(R3DViewport* viewport) @cname("R3D_GetVolumetricFog");
+
+<*
+ Sets the volumetric fog settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param volumetric_fog : `the volumetric fog settings`
+*>
+extern fn void set_volumetric_fog(R3DViewport* viewport, R3DEnvVolumetricFog volumetric_fog) @cname("R3D_SetVolumetricFog");
+
+<*
+ Returns the depth of field settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the depth of field settings`
+*>
+extern fn R3DEnvDoF get_dof(R3DViewport* viewport) @cname("R3D_GetDoF");
+
+<*
+ Sets the depth of field settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param dof : `the depth of field settings`
+*>
+extern fn void set_dof(R3DViewport* viewport, R3DEnvDoF dof) @cname("R3D_SetDoF");
+
+<*
+ Returns the bloom settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the bloom settings`
+*>
+extern fn R3DEnvBloom get_bloom(R3DViewport* viewport) @cname("R3D_GetBloom");
+
+<*
+ Sets the bloom settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param bloom : `the bloom settings`
+*>
+extern fn void set_bloom(R3DViewport* viewport, R3DEnvBloom bloom) @cname("R3D_SetBloom");
+
+<*
+ Returns the auto exposure settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the auto exposure settings`
+*>
+extern fn R3DEnvAutoExposure get_auto_exposure(R3DViewport* viewport) @cname("R3D_GetAutoExposure");
+
+<*
+ Sets the auto exposure settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param auto_exposure : `the auto exposure settings`
+*>
+extern fn void set_auto_exposure(R3DViewport* viewport, R3DEnvAutoExposure auto_exposure) @cname("R3D_SetAutoExposure");
+
+<*
+ Returns the tone mapping settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the tone mapping settings`
+*>
+extern fn R3DEnvTonemap get_tonemap(R3DViewport* viewport) @cname("R3D_GetTonemap");
+
+<*
+ Sets the tone mapping settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param tonemap : `the tone mapping settings`
+*>
+extern fn void set_tonemap(R3DViewport* viewport, R3DEnvTonemap tonemap) @cname("R3D_SetTonemap");
+
+<*
+ Returns the color grading settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @return `the color grading settings`
+*>
+extern fn R3DEnvColorGrading get_color_grading(R3DViewport* viewport) @cname("R3D_GetColorGrading");
+
+<*
+ Sets the color grading settings of a viewport.
+
+ @param viewport : `the viewport, null for the default one`
+ @param color_grading : `the color grading settings`
+*>
+extern fn void set_color_grading(R3DViewport* viewport, R3DEnvColorGrading color_grading) @cname("R3D_SetColorGrading");

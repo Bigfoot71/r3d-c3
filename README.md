@@ -32,7 +32,7 @@ fn int main(String[] args)
 	rl::init_window(SCREEN_W, SCREEN_H, "[r3d] Quick start!");
 	defer rl::close_window();
 
-	r3d::init(SCREEN_W, SCREEN_H);
+	r3d::init();
 	defer r3d::close();
 
 	R3DLight light = r3d::create_dir_light({-1, -1, -1}, rl::WHITE, 4.0f);
