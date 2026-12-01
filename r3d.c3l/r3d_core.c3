@@ -46,7 +46,8 @@ enum R3DHint : int
 <*
  Sets a configuration hint.
 
- Must be called before init().
+ Must be called before init(), the window does not need to exist yet.
+ Texture sizes are limited to the GPU maximum during init().
 
  @param hint : `the hint to configure`
  @param value : `the value to assign to the hint`

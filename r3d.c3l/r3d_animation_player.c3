@@ -48,7 +48,7 @@ alias R3DAnimationEventCallback = fn void(R3DAnimationPlayer* player, R3DAnimati
 *>
 struct R3DAnimationState
 {
-    float current_time; // Current playback time in animation ticks.
+    float current_time; // Current playback time, in seconds.
     float speed;        // Playback speed; can be negative for reverse playback.
     bool play;          // Whether the animation is currently playing.
     bool loop;          // True to enable looping playback.
@@ -151,7 +151,7 @@ extern fn void rewind_animation(R3DAnimationPlayer* player) @cname("R3D_RewindAn
 
  @param player : `animation player`
  @param anim_index : `index of the animation`
- @return `current time in animation ticks`
+ @return `current time in seconds`
 *>
 extern fn float get_animation_time(R3DAnimationPlayer player, int anim_index) @cname("R3D_GetAnimationTime");
 
@@ -160,7 +160,7 @@ extern fn float get_animation_time(R3DAnimationPlayer player, int anim_index) @c
 
  @param player : `animation player`
  @param anim_index : `index of the animation`
- @param time : `time in animation ticks`
+ @param time : `time in seconds`
 *>
 extern fn void set_animation_time(R3DAnimationPlayer* player, int anim_index, float time) @cname("R3D_SetAnimationTime");
 
