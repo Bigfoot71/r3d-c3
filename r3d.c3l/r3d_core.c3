@@ -23,20 +23,20 @@ import raylib6;
 *>
 enum R3DHint : int
 {
-    MESH_VERTEX_BUFFER_CAPACITY,    // Initial vertex capacity of the global VBO. Default: 65'536
-    MESH_INDEX_BUFFER_CAPACITY,     // Initial index capacity of the global EBO. Default: 131'072
-    MESH_STREAMING_CAPACITY,        // Initial capacity for tracking freed mesh slots, relevant only for meshes loaded/unloaded at runtime. Default: 128
-    DRAW_CALL_CAPACITY,             // Initial capacity of the CPU-side draw call list. Default: 1024
-    PROBE_ILLUMINATION_MAX_ACTIVE,  // Max illumination probes rendered simultaneously. Default: 32
-    PROBE_REFLECTION_MAX_ACTIVE,    // Max reflection probes rendered simultaneously. Default: 8
-    SHADOW_DIR_SIZE,                // Directional light shadow map size (px). Default: 4096
-    SHADOW_SPOT_SIZE,               // Spot light shadow map size (px). Default: 2048
-    SHADOW_OMNI_SIZE,               // Omni light shadow map size (px). Default: 2048
-    IBL_IRRADIANCE_SIZE,            // Irradiance cubemap face size, shared by ambient IBL and probes (px). Default: 32
-    IBL_PREFILTER_SIZE,             // Prefiltered cubemap face size, shared by ambient IBL and probes (px). Default: 128
-    DEFAULT_VIEWPORT_WIDTH,         // Capacity width of the default viewport (px), 0 = largest monitor. Default: 0
-    DEFAULT_VIEWPORT_HEIGHT,        // Capacity height of the default viewport (px), 0 = largest monitor. Default: 0
-    COUNT,                          // Sentinel, not a valid hint
+	MESH_VERTEX_BUFFER_CAPACITY,    // Initial vertex capacity of the global VBO. Default: 65'536
+	MESH_INDEX_BUFFER_CAPACITY,     // Initial index capacity of the global EBO. Default: 131'072
+	MESH_STREAMING_CAPACITY,        // Initial capacity for tracking freed mesh slots, relevant only for meshes loaded/unloaded at runtime. Default: 128
+	DRAW_CALL_CAPACITY,             // Initial capacity of the CPU-side draw call list. Default: 1024
+	PROBE_ILLUMINATION_MAX_ACTIVE,  // Max illumination probes rendered simultaneously. Default: 32
+	PROBE_REFLECTION_MAX_ACTIVE,    // Max reflection probes rendered simultaneously. Default: 8
+	SHADOW_DIR_SIZE,                // Directional light shadow map size (px). Default: 4096
+	SHADOW_SPOT_SIZE,               // Spot light shadow map size (px). Default: 2048
+	SHADOW_OMNI_SIZE,               // Omni light shadow map size (px). Default: 2048
+	IBL_IRRADIANCE_SIZE,            // Irradiance cubemap face size, shared by ambient IBL and probes (px). Default: 32
+	IBL_PREFILTER_SIZE,             // Prefiltered cubemap face size, shared by ambient IBL and probes (px). Default: 128
+	DEFAULT_VIEWPORT_WIDTH,         // Capacity width of the default viewport (px), 0 = largest monitor. Default: 0
+	DEFAULT_VIEWPORT_HEIGHT,        // Capacity height of the default viewport (px), 0 = largest monitor. Default: 0
+	COUNT,                          // Sentinel, not a valid hint
 }
 
 // ========================================

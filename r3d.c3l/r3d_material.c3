@@ -21,9 +21,9 @@ import raylib6;
 *>
 enum R3DTransparencyMode : int
 {
-    OPAQUE,     // Fully opaque in G-Buffer (supports hard alpha cutoff/masking). Ignores blend mode.
-    HYBRID,     // Two-pass rendering: opaque cutoff in G-Buffer + forward blending.
-    BLEND,      // Blended only (forward pass, no depth write / shadow casting).
+	OPAQUE,     // Fully opaque in G-Buffer (supports hard alpha cutoff/masking). Ignores blend mode.
+	HYBRID,     // Two-pass rendering: opaque cutoff in G-Buffer + forward blending.
+	BLEND,      // Blended only (forward pass, no depth write / shadow casting).
 }
 
 <*
@@ -34,9 +34,9 @@ enum R3DTransparencyMode : int
 *>
 enum R3DBillboardMode : int
 {
-    DISABLED,   // Billboarding is disabled; the object retains its original orientation.
-    FRONT,      // Full billboarding; the object fully faces the camera, rotating on all axes.
-    Y_AXIS,     // Y-axis constrained billboarding; the object rotates only around the Y-axis, keeping its "up" orientation fixed. This is suitable for upright objects like characters or signs.
+	DISABLED,   // Billboarding is disabled; the object retains its original orientation.
+	FRONT,      // Full billboarding; the object fully faces the camera, rotating on all axes.
+	Y_AXIS,     // Y-axis constrained billboarding; the object rotates only around the Y-axis, keeping its "up" orientation fixed. This is suitable for upright objects like characters or signs.
 }
 
 <*
@@ -47,11 +47,11 @@ enum R3DBillboardMode : int
 *>
 enum R3DBlendMode : int
 {
-    ALPHA,                  // Standard alpha blending: source color is blended using its alpha channel.
-    ADDITIVE,               // Pure additive blending: source color is added directly to destination (ignores alpha).
-    ADD_ALPHA,              // Alpha-modulated additive blending: source color scaled by alpha before adding to destination.
+	ALPHA,                  // Standard alpha blending: source color is blended using its alpha channel.
+	ADDITIVE,               // Pure additive blending: source color is added directly to destination (ignores alpha).
+	ADD_ALPHA,              // Alpha-modulated additive blending: source color scaled by alpha before adding to destination.
 	MULTIPLY,               // Multiply blending: source color is multiplied with destination, darkening the image.
-    PREMULTIPLIED_ALPHA,    // Premultiplied alpha blending: assumes source color is already multiplied by its alpha.
+	PREMULTIPLIED_ALPHA,    // Premultiplied alpha blending: assumes source color is already multiplied by its alpha.
 }
 
 <*
@@ -63,14 +63,14 @@ enum R3DBlendMode : int
 *>
 enum R3DCompareMode : int
 {
-    LESS,       // Passes if 'value' <  'buffer' (default)
-    LEQUAL,     // Passes if 'value' <= 'buffer'
-    EQUAL,      // Passes if 'value' == 'buffer'
-    GREATER,    // Passes if 'value' >  'buffer'
-    GEQUAL,     // Passes if 'value' >= 'buffer'
-    NOTEQUAL,   // Passes if 'value' != 'buffer'
-    ALWAYS,     // Always passes
-    NEVER,      // Never passes
+	LESS,       // Passes if 'value' <  'buffer' (default)
+	LEQUAL,     // Passes if 'value' <= 'buffer'
+	EQUAL,      // Passes if 'value' == 'buffer'
+	GREATER,    // Passes if 'value' >  'buffer'
+	GEQUAL,     // Passes if 'value' >= 'buffer'
+	NOTEQUAL,   // Passes if 'value' != 'buffer'
+	ALWAYS,     // Always passes
+	NEVER,      // Never passes
 }
 
 <*
@@ -80,11 +80,11 @@ enum R3DCompareMode : int
 *>
 enum R3DStencilOp : int
 {
-    KEEP,       // Keep the current stencil value
-    ZERO,       // Set stencil value to 0
-    REPLACE,    // Replace with reference value
-    INCR,       // Increment stencil value (clamped)
-    DECR,       // Decrement stencil value (clamped)
+	KEEP,       // Keep the current stencil value
+	ZERO,       // Set stencil value to 0
+	REPLACE,    // Replace with reference value
+	INCR,       // Increment stencil value (clamped)
+	DECR,       // Decrement stencil value (clamped)
 }
 
 <*
@@ -94,9 +94,9 @@ enum R3DStencilOp : int
 *>
 enum R3DCullMode : int
 {
-    NONE,   // No culling; all faces are rendered.
-    BACK,   // Cull back-facing polygons (faces with clockwise winding order).
-    FRONT,  // Cull front-facing polygons (faces with counter-clockwise winding order).
+	NONE,   // No culling; all faces are rendered.
+	BACK,   // Cull back-facing polygons (faces with clockwise winding order).
+	FRONT,  // Cull front-facing polygons (faces with counter-clockwise winding order).
 }
 
 // ========================================
@@ -110,8 +110,8 @@ enum R3DCullMode : int
 *>
 struct R3DAlbedoMap
 {
-    RLTexture2D texture;    // Base color texture (default: WHITE)
-    RLColor color;          // Color multiplier (default: WHITE)
+	RLTexture2D texture;    // Base color texture (default: WHITE)
+	RLColor color;          // Color multiplier (default: WHITE)
 }
 
 <*
@@ -121,9 +121,9 @@ struct R3DAlbedoMap
 *>
 struct R3DEmissionMap
 {
-    RLTexture2D texture;    // Emission texture (default: WHITE)
-    RLColor color;          // Emission color (default: WHITE)
-    float energy;           // Emission strength (default: 0.0f)
+	RLTexture2D texture;    // Emission texture (default: WHITE)
+	RLColor color;          // Emission color (default: WHITE)
+	float energy;           // Emission strength (default: 0.0f)
 }
 
 <*
@@ -133,8 +133,8 @@ struct R3DEmissionMap
 *>
 struct R3DNormalMap
 {
-    RLTexture2D texture;    // Normal map texture (default: Front Facing)
-    float scale;            // Normal scale (default: 1.0f)
+	RLTexture2D texture;    // Normal map texture (default: Front Facing)
+	float scale;            // Normal scale (default: 1.0f)
 }
 
 <*
@@ -144,11 +144,11 @@ struct R3DNormalMap
 *>
 struct R3DOrmMap
 {
-    RLTexture2D texture;    // ORM texture (default: WHITE)
-    float occlusion;        // Occlusion multiplier (default: 1.0f)
-    float roughness;        // Roughness multiplier (default: 1.0f)
-    float metalness;        // Metalness multiplier (default: 0.0f)
-    float specular;         // Controls how reflective non-metal materials appear (default: 0.5f)
+	RLTexture2D texture;    // ORM texture (default: WHITE)
+	float occlusion;        // Occlusion multiplier (default: 1.0f)
+	float roughness;        // Roughness multiplier (default: 1.0f)
+	float metalness;        // Metalness multiplier (default: 0.0f)
+	float specular;         // Controls how reflective non-metal materials appear (default: 0.5f)
 }
 
 <*
@@ -161,11 +161,11 @@ struct R3DOrmMap
 *>
 struct R3DDepthState
 {
-    R3DCompareMode mode;    // Comparison function for depth test (default: LESS)
-    float offset_factor;    // Scales the maximum depth slope for polygon offset (default: 0.0f)
-    float offset_units;     // Constant depth offset value (default: 0.0f)
-    float range_near;       // Near clipping plane for depth range mapping (default: 0.0f)
-    float range_far;        // Far clipping plane for depth range mapping (default: 1.0f)
+	R3DCompareMode mode;    // Comparison function for depth test (default: LESS)
+	float offset_factor;    // Scales the maximum depth slope for polygon offset (default: 0.0f)
+	float offset_units;     // Constant depth offset value (default: 0.0f)
+	float range_near;       // Near clipping plane for depth range mapping (default: 0.0f)
+	float range_far;        // Far clipping plane for depth range mapping (default: 1.0f)
 }
 
 <*
@@ -177,12 +177,12 @@ struct R3DDepthState
 *>
 struct R3DStencilState
 {
-    R3DCompareMode mode;     // Comparison function for stencil test (default: ALWAYS)
-    char ref;                // Reference value (0-255) for comparison and replace operations (default: 0x00)
-    char mask;               // Bit mask applied to both reference and stencil values during comparison (default: 0xFF)
-    R3DStencilOp op_fail;    // Operation when stencil test fails (default: KEEP)
-    R3DStencilOp op_z_fail;  // Operation when stencil test passes but depth test fails (default: KEEP)
-    R3DStencilOp op_pass;    // Operation when both stencil and depth tests pass (default: REPLACE)
+	R3DCompareMode mode;     // Comparison function for stencil test (default: ALWAYS)
+	char ref;                // Reference value (0-255) for comparison and replace operations (default: 0x00)
+	char mask;               // Bit mask applied to both reference and stencil values during comparison (default: 0xFF)
+	R3DStencilOp op_fail;    // Operation when stencil test fails (default: KEEP)
+	R3DStencilOp op_z_fail;  // Operation when stencil test passes but depth test fails (default: KEEP)
+	R3DStencilOp op_pass;    // Operation when both stencil and depth tests pass (default: REPLACE)
 }
 
 <*
@@ -192,26 +192,26 @@ struct R3DStencilState
 *>
 struct R3DMaterial
 {
-    R3DAlbedoMap albedo;                     // Albedo map
-    R3DEmissionMap emission;                 // Emission map
-    R3DNormalMap normal;                     // Normal map
-    R3DOrmMap orm;                           // Occlusion-Roughness-Metalness map
+	R3DAlbedoMap albedo;                     // Albedo map
+	R3DEmissionMap emission;                 // Emission map
+	R3DNormalMap normal;                     // Normal map
+	R3DOrmMap orm;                           // Occlusion-Roughness-Metalness map
 
-    Vec2 uv_offset;                          // UV offset (default: {0.0f, 0.0f})
-    Vec2 uv_scale;                           // UV scale (default: {1.0f, 1.0f})
-    float alpha_cutoff;                      // Alpha cutoff threshold (default: 0.5f)
+	Vec2 uv_offset;                          // UV offset (default: {0.0f, 0.0f})
+	Vec2 uv_scale;                           // UV scale (default: {1.0f, 1.0f})
+	float alpha_cutoff;                      // Alpha cutoff threshold (default: 0.5f)
 
-    R3DDepthState depth;                     // Depth test configuration (default: standard)
-    R3DStencilState stencil;                 // Stencil test configuration (default: disabled)
+	R3DDepthState depth;                     // Depth test configuration (default: standard)
+	R3DStencilState stencil;                 // Stencil test configuration (default: disabled)
 
-    R3DTransparencyMode transparency_mode;   // Transparency mode (default: OPAQUE)
-    R3DBillboardMode billboard_mode;         // Billboard mode (default: DISABLED)
-    R3DBlendMode blend_mode;                 // Blend mode (default: ALPHA)
-    R3DCullMode cull_mode;                   // Face culling mode (default: BACK)
-    bool unlit;                              // If true, material does not participate in lighting (default: false)
+	R3DTransparencyMode transparency_mode;   // Transparency mode (default: OPAQUE)
+	R3DBillboardMode billboard_mode;         // Billboard mode (default: DISABLED)
+	R3DBlendMode blend_mode;                 // Blend mode (default: ALPHA)
+	R3DCullMode cull_mode;                   // Face culling mode (default: BACK)
+	bool unlit;                              // If true, material does not participate in lighting (default: false)
 
-    int priority;                            // Render order priority; lower values are drawn first (default: 0)
-    R3DSurfaceShader* shader;                // Custom shader applied to the material (default: NULL)
+	int priority;                            // Render order priority; lower values are drawn first (default: 0)
+	R3DSurfaceShader* shader;                // Custom shader applied to the material (default: NULL)
 }
 
 // ========================================
@@ -225,51 +225,51 @@ struct R3DMaterial
  rendering parameters. Use this as a starting point for custom configurations.
 *>
 const R3DMaterial MATERIAL_BASE = {
-    .albedo = {
-        .texture = {},
-        .color = { 255, 255, 255, 255 },
-    },
-    .emission = {
-        .texture = {},
-        .color = { 255, 255, 255, 255 },
-        .energy = 0.0f,
-    },
-    .normal = {
-        .texture = {},
-        .scale = 1.0f,
-    },
-    .orm = {
-        .texture = {},
-        .occlusion = 1.0f,
-        .roughness = 1.0f,
-        .metalness = 0.0f,
-        .specular  = 0.5f,
-    },
-    .uv_offset = { 0.0f, 0.0f },
-    .uv_scale = { 1.0f, 1.0f },
-    .alpha_cutoff = 0.5f,
-    .depth = {
-        .mode = LESS,
-        .offset_factor = 0.0f,
-        .offset_units = 0.0f,
-        .range_near = 0.0f,
-        .range_far = 1.0f,
-    },
-    .stencil = {
-        .mode = ALWAYS,
-        .ref = 0x00,
-        .mask = 0xFF,
-        .op_fail = KEEP,
-        .op_z_fail = KEEP,
-        .op_pass = REPLACE,
-    },
-    .transparency_mode = OPAQUE,
-    .billboard_mode = DISABLED,
-    .blend_mode = ALPHA,
-    .cull_mode = BACK,
-    .unlit = false,
-    .priority = 0,
-    .shader = null,
+	.albedo = {
+		.texture = {},
+		.color = { 255, 255, 255, 255 },
+	},
+	.emission = {
+		.texture = {},
+		.color = { 255, 255, 255, 255 },
+		.energy = 0.0f,
+	},
+	.normal = {
+		.texture = {},
+		.scale = 1.0f,
+	},
+	.orm = {
+		.texture = {},
+		.occlusion = 1.0f,
+		.roughness = 1.0f,
+		.metalness = 0.0f,
+		.specular  = 0.5f,
+	},
+	.uv_offset = { 0.0f, 0.0f },
+	.uv_scale = { 1.0f, 1.0f },
+	.alpha_cutoff = 0.5f,
+	.depth = {
+		.mode = LESS,
+		.offset_factor = 0.0f,
+		.offset_units = 0.0f,
+		.range_near = 0.0f,
+		.range_far = 1.0f,
+	},
+	.stencil = {
+		.mode = ALWAYS,
+		.ref = 0x00,
+		.mask = 0xFF,
+		.op_fail = KEEP,
+		.op_z_fail = KEEP,
+		.op_pass = REPLACE,
+	},
+	.transparency_mode = OPAQUE,
+	.billboard_mode = DISABLED,
+	.blend_mode = ALPHA,
+	.cull_mode = BACK,
+	.unlit = false,
+	.priority = 0,
+	.shader = null,
 };
 
 // ========================================

@@ -19,8 +19,8 @@ import raylib6;
 *>
 enum R3DProjection : int
 {
-    PERSPECTIVE,    // Perspective projection.
-    ORTHOGRAPHIC,   // Orthographic projection.
+	PERSPECTIVE,    // Perspective projection.
+	ORTHOGRAPHIC,   // Orthographic projection.
 }
 
 // ========================================
@@ -71,13 +71,13 @@ const R3DLayer LAYER_ALL = (R3DLayer)0xFFFFFFFF;
 *>
 struct R3DCamera
 {
-    Vec3 position;               // Camera world-space position.
-    Quat rotation;               // Camera world-space orientation.
-    double fovy;                 // Vertical field of view in degrees for perspective projection; vertical size for orthographic projection.
-    double near_plane;           // Distance to the near clipping plane.
-    double far_plane;            // Distance to the far clipping plane.
-    R3DLayer cull_mask;          // Camera visibility layer mask.
-    R3DProjection projection;    // Camera projection mode.
+	Vec3 position;               // Camera world-space position.
+	Quat rotation;               // Camera world-space orientation.
+	double fovy;                 // Vertical field of view in degrees for perspective projection; vertical size for orthographic projection.
+	double near_plane;           // Distance to the near clipping plane.
+	double far_plane;            // Distance to the far clipping plane.
+	R3DLayer cull_mask;          // Camera visibility layer mask.
+	R3DProjection projection;    // Camera projection mode.
 }
 
 // ========================================
@@ -85,13 +85,13 @@ struct R3DCamera
 // ========================================
 
 const R3DCamera CAMERA_BASE = {
-    .position   = { 0, 0, 0 },
-    .rotation   = { 0, 0, 0, 1 },
-    .fovy       = 60.0,
-    .near_plane = 0.05,
-    .far_plane  = 4000.0,
-    .cull_mask  = LAYER_ALL,
-    .projection = PERSPECTIVE,
+	.position   = { 0, 0, 0 },
+	.rotation   = { 0, 0, 0, 1 },
+	.fovy       = 60.0,
+	.near_plane = 0.05,
+	.far_plane  = 4000.0,
+	.cull_mask  = LAYER_ALL,
+	.projection = PERSPECTIVE,
 };
 
 // ========================================

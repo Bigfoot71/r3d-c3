@@ -42,11 +42,11 @@ typedef R3DScreenShader = void;
 *>
 enum R3DScreenShaderStage : int
 {
-    SCENE,  // Before built-in post-processing; advanced HDR scene stage.
-    POST,   // After built-in HDR post-processing, before output conversion.
-    OUTPUT, // After output conversion, before anti-aliasing.
-    FINAL,  // After anti-aliasing, before final blit.
-    COUNT,  // Number of screen shader stages.
+	SCENE,  // Before built-in post-processing; advanced HDR scene stage.
+	POST,   // After built-in HDR post-processing, before output conversion.
+	OUTPUT, // After output conversion, before anti-aliasing.
+	FINAL,  // After anti-aliasing, before final blit.
+	COUNT,  // Number of screen shader stages.
 }
 
 // ========================================

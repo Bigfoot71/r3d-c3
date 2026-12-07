@@ -23,15 +23,15 @@ import raylib6;
 *>
 enum R3DShadowCastMode : int
 {
-    ON_AUTO,               // The object casts shadows; the faces used are determined by the material's culling mode.
-    ON_DOUBLE_SIDED,       // The object casts shadows with both front and back faces, ignoring face culling.
-    ON_FRONT_SIDE,         // The object casts shadows with only front faces, culling back faces.
-    ON_BACK_SIDE,          // The object casts shadows with only back faces, culling front faces.
-    ONLY_AUTO,             // The object only casts shadows; the faces used are determined by the material's culling mode.
-    ONLY_DOUBLE_SIDED,     // The object only casts shadows with both front and back faces, ignoring face culling.
-    ONLY_FRONT_SIDE,       // The object only casts shadows with only front faces, culling back faces.
-    ONLY_BACK_SIDE,        // The object only casts shadows with only back faces, culling front faces.
-    DISABLED,              // The object does not cast shadows at all.
+	ON_AUTO,               // The object casts shadows; the faces used are determined by the material's culling mode.
+	ON_DOUBLE_SIDED,       // The object casts shadows with both front and back faces, ignoring face culling.
+	ON_FRONT_SIDE,         // The object casts shadows with only front faces, culling back faces.
+	ON_BACK_SIDE,          // The object casts shadows with only back faces, culling front faces.
+	ONLY_AUTO,             // The object only casts shadows; the faces used are determined by the material's culling mode.
+	ONLY_DOUBLE_SIDED,     // The object only casts shadows with both front and back faces, ignoring face culling.
+	ONLY_FRONT_SIDE,       // The object only casts shadows with only front faces, culling back faces.
+	ONLY_BACK_SIDE,        // The object only casts shadows with only back faces, culling front faces.
+	DISABLED,              // The object does not cast shadows at all.
 }
 
 // ========================================
@@ -46,18 +46,18 @@ enum R3DShadowCastMode : int
 *>
 struct R3DMesh
 {
-    int vertex_offset;                  // Offset in the internal VBO.
-    int vertex_capacity;                // Number of vertices allocated in the internal VBO.
-    int vertex_count;                   // Number of vertices currently in use.
+	int vertex_offset;                  // Offset in the internal VBO.
+	int vertex_capacity;                // Number of vertices allocated in the internal VBO.
+	int vertex_count;                   // Number of vertices currently in use.
 
-    int index_offset;                   // Offset in the internal EBO.
-    int index_capacity;                 // Number of indices allocated in the internal EBO.
-    int index_count;                    // Number of indices currently in use.
+	int index_offset;                   // Offset in the internal EBO.
+	int index_capacity;                 // Number of indices allocated in the internal EBO.
+	int index_count;                    // Number of indices currently in use.
 
-    R3DShadowCastMode shadow_cast_mode; // Shadow casting mode for the mesh.
-    R3DPrimitiveType primitive_type;    // Type of primitive that constitutes the vertices.
-    R3DLayer layer_mask;                // Bitfield indicating the rendering layer(s) of this mesh.
-    RLBoundingBox aabb;                 // Axis-Aligned Bounding Box in local space.
+	R3DShadowCastMode shadow_cast_mode; // Shadow casting mode for the mesh.
+	R3DPrimitiveType primitive_type;    // Type of primitive that constitutes the vertices.
+	R3DLayer layer_mask;                // Bitfield indicating the rendering layer(s) of this mesh.
+	RLBoundingBox aabb;                 // Axis-Aligned Bounding Box in local space.
 }
 
 // ========================================

@@ -19,8 +19,8 @@ import raylib6;
 *>
 enum R3DProbeType : int
 {
-    ILLUMINATION,     // Captures indirect diffuse lighting.
-    REFLECTION,       // Captures environment reflections.
+	ILLUMINATION,     // Captures indirect diffuse lighting.
+	REFLECTION,       // Captures environment reflections.
 }
 
 // ========================================
@@ -32,13 +32,13 @@ enum R3DProbeType : int
 *>
 struct R3DProbe
 {
-    R3DProbeType type;  // Type of data captured by the probe
-    uint handle;        // Internal probe handle (don't touch)
-    Vec3 position;      // World-space probe position
-    float falloff;      // Distance falloff factor
-    float range;        // Maximum influence distance
-    bool interior;      // Whether the probe is captured as an interior
-    bool shadows;       // Whether shadows are included in the capture
+	R3DProbeType type;  // Type of data captured by the probe
+	uint handle;        // Internal probe handle (don't touch)
+	Vec3 position;      // World-space probe position
+	float falloff;      // Distance falloff factor
+	float range;        // Maximum influence distance
+	bool interior;      // Whether the probe is captured as an interior
+	bool shadows;       // Whether shadows are included in the capture
 }
 
 // ========================================

@@ -19,13 +19,13 @@ import raylib6;
 *>
 enum R3DPrimitiveType : int
 {
-    POINTS,             // Each vertex represents a single point.
-    LINES,              // Each pair of vertices forms an independent line segment.
-    LINE_STRIP,         // Connected series of line segments sharing vertices.
-    LINE_LOOP,          // Closed loop of connected line segments.
-    TRIANGLES,          // Each set of three vertices forms an independent triangle.
-    TRIANGLE_STRIP,     // Connected strip of triangles sharing vertices.
-    TRIANGLE_FAN,       // Fan of triangles sharing the first vertex.
+	POINTS,             // Each vertex represents a single point.
+	LINES,              // Each pair of vertices forms an independent line segment.
+	LINE_STRIP,         // Connected series of line segments sharing vertices.
+	LINE_LOOP,          // Closed loop of connected line segments.
+	TRIANGLES,          // Each set of three vertices forms an independent triangle.
+	TRIANGLE_STRIP,     // Connected strip of triangles sharing vertices.
+	TRIANGLE_FAN,       // Fan of triangles sharing the first vertex.
 }
 
 // ========================================
@@ -43,12 +43,12 @@ enum R3DPrimitiveType : int
 *>
 struct R3DMeshData
 {
-    R3DVertex* vertices;    // Pointer to vertex data in CPU memory.
-    uint* indices;          // Pointer to index data in CPU memory.
-    int vertex_capacity;    // Capacity of vertices.
-    int index_capacity;     // Capacity of indices.
-    int vertex_count;       // Number of vertices.
-    int index_count;        // Number of indices.
+	R3DVertex* vertices;    // Pointer to vertex data in CPU memory.
+	uint* indices;          // Pointer to index data in CPU memory.
+	int vertex_capacity;    // Capacity of vertices.
+	int index_capacity;     // Capacity of indices.
+	int vertex_count;       // Number of vertices.
+	int index_count;        // Number of indices.
 }
 
 // ========================================

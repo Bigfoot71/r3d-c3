@@ -21,9 +21,9 @@ import raylib6;
 *>
 enum R3DAntiAliasingMode : int
 {
-    NONE,   // No anti-aliasing. Best performance, visible jagged edges.
-    FXAA,   // Fast Approximate AA. Smooths edges efficiently but may appear blurry.
-    SMAA,   // Subpixel Morphological AA. Sharper than FXAA, moderate performance cost.
+	NONE,   // No anti-aliasing. Best performance, visible jagged edges.
+	FXAA,   // Fast Approximate AA. Smooths edges efficiently but may appear blurry.
+	SMAA,   // Subpixel Morphological AA. Sharper than FXAA, moderate performance cost.
 }
 
 <*
@@ -34,11 +34,11 @@ enum R3DAntiAliasingMode : int
 *>
 enum R3DAntiAliasingPreset : int
 {
-    LOW,      // Performance-oriented preset with reduced quality.
-    MEDIUM,   // Balanced quality/performance preset.
-    HIGH,     // High quality preset with increased GPU cost.
-    ULTRA,    // Maximum quality preset, highest performance cost.
-    COUNT,    // Number of presets (not a valid preset value).
+	LOW,      // Performance-oriented preset with reduced quality.
+	MEDIUM,   // Balanced quality/performance preset.
+	HIGH,     // High quality preset with increased GPU cost.
+	ULTRA,    // Maximum quality preset, highest performance cost.
+	COUNT,    // Number of presets (not a valid preset value).
 }
 
 <*
@@ -46,8 +46,8 @@ enum R3DAntiAliasingPreset : int
 *>
 enum R3DAspectMode : int
 {
-    EXPAND, // Stretches the fixed render size to fill the output rectangle.
-    KEEP,   // Preserves the fixed render size aspect ratio, adding empty gaps if necessary.
+	EXPAND, // Stretches the fixed render size to fill the output rectangle.
+	KEEP,   // Preserves the fixed render size aspect ratio, adding empty gaps if necessary.
 }
 
 <*
@@ -57,10 +57,10 @@ enum R3DAspectMode : int
 *>
 enum R3DUpscaleMode : int
 {
-    NEAREST,    // Nearest-neighbor upscaling: very fast, but produces blocky pixels.
-    LINEAR,     // Bilinear upscaling: very fast, smoother than nearest, but can appear blurry.
-    BICUBIC,    // Bicubic upscaling: slower, smoother, and less blurry than linear.
-    LANCZOS,    // Lanczos-2 upscaling: preserves more fine details, but is the most expensive.
+	NEAREST,    // Nearest-neighbor upscaling: very fast, but produces blocky pixels.
+	LINEAR,     // Bilinear upscaling: very fast, smoother than nearest, but can appear blurry.
+	BICUBIC,    // Bicubic upscaling: slower, smoother, and less blurry than linear.
+	LANCZOS,    // Lanczos-2 upscaling: preserves more fine details, but is the most expensive.
 }
 
 <*
@@ -70,10 +70,10 @@ enum R3DUpscaleMode : int
 *>
 enum R3DDownscaleMode : int
 {
-    NEAREST,    // Nearest-neighbor downscaling: very fast, but produces aliasing.
-    LINEAR,     // Bilinear filtering. Fast, may show moire on high-frequency content.
-    RGSS,       // 4-sample supersampling. Reduces aliasing and moire, low cost. Recommended default.
-    PDSS,       // 16-sample supersampling. Better color accuracy than RGSS, higher cost.
+	NEAREST,    // Nearest-neighbor downscaling: very fast, but produces aliasing.
+	LINEAR,     // Bilinear filtering. Fast, may show moire on high-frequency content.
+	RGSS,       // 4-sample supersampling. Reduces aliasing and moire, low cost. Recommended default.
+	PDSS,       // 16-sample supersampling. Better color accuracy than RGSS, higher cost.
 }
 
 <*
@@ -83,18 +83,18 @@ enum R3DDownscaleMode : int
 *>
 enum R3DOutputMode : int
 {
-    SCENE,
-    ALBEDO,
-    NORMAL,
-    ORM,
-    RADIANCE,
-    SPECULAR,
-    SSAO,
-    SSIL,
-    SSGI,
-    SSR,
-    BLOOM,
-    DOF,
+	SCENE,
+	ALBEDO,
+	NORMAL,
+	ORM,
+	RADIANCE,
+	SPECULAR,
+	SSAO,
+	SSIL,
+	SSGI,
+	SSR,
+	BLOOM,
+	DOF,
 }
 
 // ========================================
@@ -130,15 +130,15 @@ typedef R3DViewport = void;
 *>
 struct R3DViewportSettings
 {
-    float render_scale;                         // Render size relative to the output rectangle (default: 1.0f)
-    int render_width;                           // Fixed render width, 0 to use render_scale (default: 0)
-    int render_height;                          // Fixed render height, 0 to use render_scale (default: 0)
-    R3DAspectMode aspect_mode;                  // Aspect handling, only used with a fixed render size (default: EXPAND)
-    R3DUpscaleMode upscale_mode;                // Filter used when the render size is smaller than the output (default: NEAREST)
-    R3DDownscaleMode downscale_mode;            // Filter used when the render size is larger than the output (default: NEAREST)
-    R3DAntiAliasingMode anti_aliasing_mode;     // Anti-aliasing mode (default: NONE)
-    R3DAntiAliasingPreset anti_aliasing_preset; // Anti-aliasing quality preset (default: MEDIUM)
-    R3DOutputMode output_mode;                  // Buffer presented by end() (default: SCENE)
+	float render_scale;                         // Render size relative to the output rectangle (default: 1.0f)
+	int render_width;                           // Fixed render width, 0 to use render_scale (default: 0)
+	int render_height;                          // Fixed render height, 0 to use render_scale (default: 0)
+	R3DAspectMode aspect_mode;                  // Aspect handling, only used with a fixed render size (default: EXPAND)
+	R3DUpscaleMode upscale_mode;                // Filter used when the render size is smaller than the output (default: NEAREST)
+	R3DDownscaleMode downscale_mode;            // Filter used when the render size is larger than the output (default: NEAREST)
+	R3DAntiAliasingMode anti_aliasing_mode;     // Anti-aliasing mode (default: NONE)
+	R3DAntiAliasingPreset anti_aliasing_preset; // Anti-aliasing quality preset (default: MEDIUM)
+	R3DOutputMode output_mode;                  // Buffer presented by end() (default: SCENE)
 }
 
 // ========================================
@@ -149,15 +149,15 @@ struct R3DViewportSettings
  Default viewport settings.
 *>
 const R3DViewportSettings VIEWPORT_SETTINGS_BASE = {
-    .render_scale         = 1.0f,
-    .render_width         = 0,
-    .render_height        = 0,
-    .aspect_mode          = EXPAND,
-    .upscale_mode         = NEAREST,
-    .downscale_mode       = NEAREST,
-    .anti_aliasing_mode   = NONE,
-    .anti_aliasing_preset = MEDIUM,
-    .output_mode          = SCENE,
+	.render_scale         = 1.0f,
+	.render_width         = 0,
+	.render_height        = 0,
+	.aspect_mode          = EXPAND,
+	.upscale_mode         = NEAREST,
+	.downscale_mode       = NEAREST,
+	.anti_aliasing_mode   = NONE,
+	.anti_aliasing_preset = MEDIUM,
+	.output_mode          = SCENE,
 };
 
 // ========================================

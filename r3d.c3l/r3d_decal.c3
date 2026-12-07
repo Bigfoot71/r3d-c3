@@ -24,17 +24,17 @@ import raylib6;
 *>
 struct R3DDecal
 {
-    R3DAlbedoMap albedo;        // Albedo map (if the texture is undefined, implicitly treat `apply_color` as false, with alpha = 1.0)
-    R3DEmissionMap emission;    // Emission map
-    R3DNormalMap normal;        // Normal map
-    R3DOrmMap orm;              // Occlusion-Roughness-Metalness map
-    Vec2 uv_offset;             // UV offset (default: {0.0f, 0.0f})
-    Vec2 uv_scale;              // UV scale (default: {1.0f, 1.0f})
-    float alpha_cutoff;         // Alpha cutoff threshold (default: 0.01f)
-    float normal_threshold;     // Maximum angle against the surface normal to draw decal. 0.0f disables threshold. (default: 0.0f)
-    float fade_width;           // The width of fading along the normal threshold (default: 0.0f)
-    bool apply_color;           // Indicates that the albedo color will not be rendered, only the alpha component of the albedo will be used as a mask. (default: true)
-    R3DSurfaceShader* shader;   // Custom shader applied to the decal (default: NULL)
+	R3DAlbedoMap albedo;        // Albedo map (if the texture is undefined, implicitly treat `apply_color` as false, with alpha = 1.0)
+	R3DEmissionMap emission;    // Emission map
+	R3DNormalMap normal;        // Normal map
+	R3DOrmMap orm;              // Occlusion-Roughness-Metalness map
+	Vec2 uv_offset;             // UV offset (default: {0.0f, 0.0f})
+	Vec2 uv_scale;              // UV scale (default: {1.0f, 1.0f})
+	float alpha_cutoff;         // Alpha cutoff threshold (default: 0.01f)
+	float normal_threshold;     // Maximum angle against the surface normal to draw decal. 0.0f disables threshold. (default: 0.0f)
+	float fade_width;           // The width of fading along the normal threshold (default: 0.0f)
+	bool apply_color;           // Indicates that the albedo color will not be rendered, only the alpha component of the albedo will be used as a mask. (default: true)
+	R3DSurfaceShader* shader;   // Custom shader applied to the decal (default: NULL)
 }
 
 // ========================================
@@ -47,32 +47,32 @@ struct R3DDecal
  Contains a R3DDecal structure with sensible default values for all rendering parameters.
 *>
 const R3DDecal DECAL_BASE = {
-    .albedo = {
-        .texture = {},
-        .color = {255, 255, 255, 255},
-    },
-    .emission = {
-        .texture = {},
-        .color = {255, 255, 255, 255},
-        .energy = 0.0f,
-    },
-    .normal = {
-        .texture = {},
-        .scale = 1.0f,
-    },
-    .orm = {
-        .texture = {},
-        .occlusion = 1.0f,
-        .roughness = 1.0f,
-        .metalness = 0.0f,
-    },
-    .uv_offset = {0.0f, 0.0f},
-    .uv_scale = {1.0f, 1.0f},
-    .alpha_cutoff = 0.01f,
-    .normal_threshold = 0,
-    .fade_width = 0,
-    .apply_color = true,
-    .shader = null,
+	.albedo = {
+		.texture = {},
+		.color = {255, 255, 255, 255},
+	},
+	.emission = {
+		.texture = {},
+		.color = {255, 255, 255, 255},
+		.energy = 0.0f,
+	},
+	.normal = {
+		.texture = {},
+		.scale = 1.0f,
+	},
+	.orm = {
+		.texture = {},
+		.occlusion = 1.0f,
+		.roughness = 1.0f,
+		.metalness = 0.0f,
+	},
+	.uv_offset = {0.0f, 0.0f},
+	.uv_scale = {1.0f, 1.0f},
+	.alpha_cutoff = 0.01f,
+	.normal_threshold = 0,
+	.fade_width = 0,
+	.apply_color = true,
+	.shader = null,
 };
 
 // ========================================

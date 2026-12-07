@@ -19,10 +19,10 @@ import raylib6;
 *>
 struct R3DSweepCollision
 {
-    Vec3 point;   // World space collision point
-    Vec3 normal;  // Surface normal at collision point
-    float time;   // Time of impact [0-1], fraction along velocity vector
-    bool hit;     // Whether a collision occurred
+	Vec3 point;   // World space collision point
+	Vec3 normal;  // Surface normal at collision point
+	float time;   // Time of impact [0-1], fraction along velocity vector
+	bool hit;     // Whether a collision occurred
 }
 
 // ========================================

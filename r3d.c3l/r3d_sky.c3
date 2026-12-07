@@ -21,21 +21,21 @@ import raylib6;
 *>
 struct R3DProceduralSky
 {
-    RLColor sky_top_color;          // Sky color at zenith
-    RLColor sky_horizon_color;      // Sky color at horizon
-    float sky_horizon_curve;        // Gradient curve exponent (0.01 - 1.0, typical: 0.15)
-    float sky_energy;               // Sky brightness multiplier
+	RLColor sky_top_color;          // Sky color at zenith
+	RLColor sky_horizon_color;      // Sky color at horizon
+	float sky_horizon_curve;        // Gradient curve exponent (0.01 - 1.0, typical: 0.15)
+	float sky_energy;               // Sky brightness multiplier
 
-    RLColor ground_bottom_color;    // Ground color at nadir
-    RLColor ground_horizon_color;   // Ground color at horizon
-    float ground_horizon_curve;     // Gradient curve exponent (typical: 0.02)
-    float ground_energy;            // Ground brightness multiplier
+	RLColor ground_bottom_color;    // Ground color at nadir
+	RLColor ground_horizon_color;   // Ground color at horizon
+	float ground_horizon_curve;     // Gradient curve exponent (typical: 0.02)
+	float ground_energy;            // Ground brightness multiplier
 
-    Vec3 sun_direction;             // Direction from which light comes (can take not normalized)
-    RLColor sun_color;              // Sun disk color
-    float sun_size;                 // Sun angular size in radians (real sun: ~0.0087 rad = 0.5°)
-    float sun_curve;                // Sun edge softness exponent (typical: 0.15)
-    float sun_energy;               // Sun brightness multiplier
+	Vec3 sun_direction;             // Direction from which light comes (can take not normalized)
+	RLColor sun_color;              // Sun disk color
+	float sun_size;                 // Sun angular size in radians (real sun: ~0.0087 rad = 0.5°)
+	float sun_curve;                // Sun edge softness exponent (typical: 0.15)
+	float sun_energy;               // Sun brightness multiplier
 }
 
 // ========================================
@@ -43,19 +43,19 @@ struct R3DProceduralSky
 // ========================================
 
 const R3DProceduralSky PROCEDURAL_SKY_BASE = {
-    .sky_top_color = { 98, 116, 140, 255 },
-    .sky_horizon_color = { 165, 167, 171, 255 },
-    .sky_horizon_curve = 0.15f,
-    .sky_energy = 1.0f,
-    .ground_bottom_color = { 51, 43, 34, 255 },
-    .ground_horizon_color = { 165, 167, 171, 255 },
-    .ground_horizon_curve = 0.02f,
-    .ground_energy = 1.0f,
-    .sun_direction = { -1.0f, -1.0f, -1.0f },
-    .sun_color = { 255, 255, 255, 255 },
-    .sun_size = 1.0f * rl::DEG2RAD,
-    .sun_curve = 0.15f,
-    .sun_energy = 1.0f,
+	.sky_top_color = { 98, 116, 140, 255 },
+	.sky_horizon_color = { 165, 167, 171, 255 },
+	.sky_horizon_curve = 0.15f,
+	.sky_energy = 1.0f,
+	.ground_bottom_color = { 51, 43, 34, 255 },
+	.ground_horizon_color = { 165, 167, 171, 255 },
+	.ground_horizon_curve = 0.02f,
+	.ground_energy = 1.0f,
+	.sun_direction = { -1.0f, -1.0f, -1.0f },
+	.sun_color = { 255, 255, 255, 255 },
+	.sun_size = 1.0f * rl::DEG2RAD,
+	.sun_curve = 0.15f,
+	.sun_energy = 1.0f,
 };
 
 // ========================================

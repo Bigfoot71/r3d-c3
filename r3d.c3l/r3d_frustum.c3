@@ -19,13 +19,13 @@ import raylib6;
 *>
 enum R3DFrustumPlane : int
 {
-    BACK,
-    FRONT,
-    BOTTOM,
-    TOP,
-    RIGHT,
-    LEFT,
-    COUNT,
+	BACK,
+	FRONT,
+	BOTTOM,
+	TOP,
+	RIGHT,
+	LEFT,
+	COUNT,
 }
 
 // ========================================
@@ -39,7 +39,7 @@ enum R3DFrustumPlane : int
 *>
 struct R3DFrustum
 {
-    Vec4[6] planes;
+	Vec4[6] planes;
 }
 
 // ========================================

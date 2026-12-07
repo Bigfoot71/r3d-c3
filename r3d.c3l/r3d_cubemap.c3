@@ -21,12 +21,12 @@ import raylib6;
 *>
 enum R3DCubemapLayout : int
 {
-    AUTO_DETECT,            // Automatically detect layout type
-    LINE_VERTICAL,          // Layout is defined by a vertical line with faces
-    LINE_HORIZONTAL,        // Layout is defined by a horizontal line with faces
-    CROSS_THREE_BY_FOUR,    // Layout is defined by a 3x4 cross with cubemap faces
-    CROSS_FOUR_BY_THREE,    // Layout is defined by a 4x3 cross with cubemap faces
-    PANORAMA,               // Layout is defined by an equirectangular panorama
+	AUTO_DETECT,            // Automatically detect layout type
+	LINE_VERTICAL,          // Layout is defined by a vertical line with faces
+	LINE_HORIZONTAL,        // Layout is defined by a horizontal line with faces
+	CROSS_THREE_BY_FOUR,    // Layout is defined by a 3x4 cross with cubemap faces
+	CROSS_FOUR_BY_THREE,    // Layout is defined by a 4x3 cross with cubemap faces
+	PANORAMA,               // Layout is defined by an equirectangular panorama
 }
 
 // ========================================
@@ -40,8 +40,8 @@ enum R3DCubemapLayout : int
 *>
 struct R3DCubemap
 {
-    uint texture;
-    int size;
+	uint texture;
+	int size;
 }
 
 // ========================================

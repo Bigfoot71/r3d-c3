@@ -45,9 +45,9 @@ bitstruct R3DAmbientFlags : uint
 *>
 struct R3DAmbientMap
 {
-    R3DAmbientFlags flags; // Components generated for this map
-    uint irradiance;       // Diffuse IBL cubemap (may be 0 if not generated)
-    uint prefilter;        // Specular prefiltered cubemap (may be 0 if not generated)
+	R3DAmbientFlags flags; // Components generated for this map
+	uint irradiance;       // Diffuse IBL cubemap (may be 0 if not generated)
+	uint prefilter;        // Specular prefiltered cubemap (may be 0 if not generated)
 }
 
 // ========================================

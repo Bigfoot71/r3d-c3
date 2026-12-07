@@ -51,8 +51,8 @@ alias R3DAnimationTreeCallback = fn void(R3DAnimationPlayer* player, int bone_in
 *>
 enum R3DStmEdgeMode : int
 {
-    INSTANT,    // Switch to next state instantly, with respecting cross fade time.
-    ONDONE,     // Switch to next state when associated animation is done or looped with looper parameter set true.
+	INSTANT,    // Switch to next state instantly, with respecting cross fade time.
+	ONDONE,     // Switch to next state when associated animation is done or looped with looper parameter set true.
 }
 
 <*
@@ -60,10 +60,10 @@ enum R3DStmEdgeMode : int
 *>
 enum R3DStmEdgeStatus : int
 {
-    ON,     // Edge is traversable by travel function.
-    AUTO,   // Edge is traversable automatically and by travel function.
-    ONCE,   // Edge is traversable automatically and by travel function, but only once; edge status changes to nextStatus when traversed.
-    OFF,    // Edge is not traversable.
+	ON,     // Edge is traversable by travel function.
+	AUTO,   // Edge is traversable automatically and by travel function.
+	ONCE,   // Edge is traversable automatically and by travel function, but only once; edge status changes to nextStatus when traversed.
+	OFF,    // Edge is not traversable.
 }
 
 // ========================================
@@ -77,8 +77,8 @@ enum R3DStmEdgeStatus : int
 *>
 struct R3DBoneMask
 {
-    int[8] mask;        // Bit mask buffer for maximum of 256 bones (32bits * 8).
-    int bone_count;     // Actual bones count.
+	int[8] mask;        // Bit mask buffer for maximum of 256 bones (32bits * 8).
+	int bone_count;     // Actual bones count.
 }
 
 <*
@@ -88,12 +88,12 @@ struct R3DBoneMask
 *>
 struct R3DAnimationNodeParams
 {
-    char[32] name;                              // Animation name (null-terminated string).
-    R3DAnimationState state;                    // Animation state.
-    bool looper;                                // Flag to control whether the animation is considered done when looped; yes when true.
+	char[32] name;                              // Animation name (null-terminated string).
+	R3DAnimationState state;                    // Animation state.
+	bool looper;                                // Flag to control whether the animation is considered done when looped; yes when true.
 
-    R3DAnimationNodeCallback eval_callback;     // Callback function to receive and modify animation transformation before been used.
-    void* eval_user_data;                       // Optional user data pointer passed to the callback.
+	R3DAnimationNodeCallback eval_callback;     // Callback function to receive and modify animation transformation before been used.
+	void* eval_user_data;                       // Optional user data pointer passed to the callback.
 }
 
 <*
@@ -103,8 +103,8 @@ struct R3DAnimationNodeParams
 *>
 struct R3DBlend2NodeParams
 {
-    R3DBoneMask* bone_mask;     // Pointer to bone mask structure, can be NULL; calculated by compute_bone_mask().
-    float blend;                // Blend weight value, can be in interval from 0.0 to 1.0.
+	R3DBoneMask* bone_mask;     // Pointer to bone mask structure, can be NULL; calculated by compute_bone_mask().
+	float blend;                // Blend weight value, can be in interval from 0.0 to 1.0.
 }
 
 <*
@@ -114,8 +114,8 @@ struct R3DBlend2NodeParams
 *>
 struct R3DAdd2NodeParams
 {
-    R3DBoneMask* bone_mask;     // Pointer to bone mask structure, can be NULL; calculated by compute_bone_mask().
-    float weight;               // Add weight value, can be in interval from 0.0 to 1.0.
+	R3DBoneMask* bone_mask;     // Pointer to bone mask structure, can be NULL; calculated by compute_bone_mask().
+	float weight;               // Add weight value, can be in interval from 0.0 to 1.0.
 }
 
 <*
@@ -125,9 +125,9 @@ struct R3DAdd2NodeParams
 *>
 struct R3DSwitchNodeParams
 {
-    bool synced;         // Flag to control input animation nodes synchronization; activated input is reset when false.
-    int active_input;    // Active input zero-based index.
-    float x_fade_time;   // Animation nodes cross fade blending time, in seconds.
+	bool synced;         // Flag to control input animation nodes synchronization; activated input is reset when false.
+	int active_input;    // Active input zero-based index.
+	float x_fade_time;   // Animation nodes cross fade blending time, in seconds.
 }
 
 <*
@@ -135,10 +135,10 @@ struct R3DSwitchNodeParams
 *>
 struct R3DStmEdgeParams
 {
-    R3DStmEdgeMode mode;          // Operation mode.
-    R3DStmEdgeStatus status;      // Current travel status.
-    R3DStmEdgeStatus next_status; // Travel status used after machine traversed through this edge with status set to ONCE.
-    float x_fade_time;            // Cross fade blending time between connected animation nodes, in seconds.
+	R3DStmEdgeMode mode;          // Operation mode.
+	R3DStmEdgeStatus status;      // Current travel status.
+	R3DStmEdgeStatus next_status; // Travel status used after machine traversed through this edge with status set to ONCE.
+	float x_fade_time;            // Cross fade blending time between connected animation nodes, in seconds.
 }
 
 <*
@@ -150,15 +150,15 @@ struct R3DStmEdgeParams
 *>
 struct R3DAnimationTree
 {
-    R3DAnimationPlayer player;              // Animation player and skeleton used by all animation nodes.
-    R3DAnimationTreeNode* root_node;        // Pointer to root animation node of the tree.
-    R3DAnimationTreeNode* node_pool;        // Animation node pool of size node_pool_max_size.
-    int node_pool_size;                     // Current animation node pool size.
-    int node_pool_max_size;                 // Maximum number of animation nodes, defined during load.
-    int root_bone;                          // Optional root bone index, -1 if not defined.
+	R3DAnimationPlayer player;              // Animation player and skeleton used by all animation nodes.
+	R3DAnimationTreeNode* root_node;        // Pointer to root animation node of the tree.
+	R3DAnimationTreeNode* node_pool;        // Animation node pool of size node_pool_max_size.
+	int node_pool_size;                     // Current animation node pool size.
+	int node_pool_max_size;                 // Maximum number of animation nodes, defined during load.
+	int root_bone;                          // Optional root bone index, -1 if not defined.
 
-    R3DAnimationTreeCallback update_callback;   // Callback function to receive and modify final animation transformation.
-    void* update_user_data;                     // Optional user data pointer passed to the callback.
+	R3DAnimationTreeCallback update_callback;   // Callback function to receive and modify final animation transformation.
+	void* update_user_data;                     // Optional user data pointer passed to the callback.
 }
 
 // ========================================

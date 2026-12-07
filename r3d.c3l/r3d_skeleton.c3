@@ -21,8 +21,8 @@ import raylib6;
 *>
 struct R3DBoneInfo
 {
-    char[32] name;   // Bone name (max 31 characters + null terminator).
-    int parent;      // Index of the parent bone (-1 if root).
+	char[32] name;   // Bone name (max 31 characters + null terminator).
+	int parent;      // Index of the parent bone (-1 if root).
 }
 
 <*
@@ -34,15 +34,15 @@ struct R3DBoneInfo
 *>
 struct R3DSkeleton
 {
-    R3DBoneInfo* bones;  // Array of bone descriptors defining the hierarchy and names.
-    int bone_count;      // Total number of bones in the skeleton.
+	R3DBoneInfo* bones;  // Array of bone descriptors defining the hierarchy and names.
+	int bone_count;      // Total number of bones in the skeleton.
 
-    Mat4* local_bind;    // Bind pose matrices relative to parent
-    Mat4* model_bind;    // Bind pose matrices in model/global space
-    Mat4* inv_bind;      // Inverse bind matrices (model space) for skinning
-    Mat4 root_bind;      // Root correction if local bind is not identity
+	Mat4* local_bind;    // Bind pose matrices relative to parent
+	Mat4* model_bind;    // Bind pose matrices in model/global space
+	Mat4* inv_bind;      // Inverse bind matrices (model space) for skinning
+	Mat4 root_bind;      // Root correction if local bind is not identity
 
-    uint skin_texture;   // Texture ID that contains the bind pose for GPU skinning. This is a 1D Texture RGBA16F 4*bone_count.
+	uint skin_texture;   // Texture ID that contains the bind pose for GPU skinning. This is a 1D Texture RGBA16F 4*bone_count.
 }
 
 // ========================================

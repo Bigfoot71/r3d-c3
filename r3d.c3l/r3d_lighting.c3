@@ -21,9 +21,9 @@ import raylib6;
 *>
 enum R3DLightType : int
 {
-    DIR,    // Directional light, affects the entire scene with parallel rays.
-    SPOT,   // Spot light, emits light in a cone shape.
-    OMNI,   // Omni light, emits light in all directions from a single point.
+	DIR,    // Directional light, affects the entire scene with parallel rays.
+	SPOT,   // Spot light, emits light in a cone shape.
+	OMNI,   // Omni light, emits light in all directions from a single point.
 }
 
 // ========================================
@@ -35,17 +35,17 @@ enum R3DLightType : int
 *>
 struct R3DLight
 {
-    Vec3 position;          // Light position (spot/omni)
-    Vec3 direction;         // Light direction (spot/dir)
-    RLColor color;          // Light color
-    float energy;           // Light intensity/brightness multiplier
-    float specular;         // Specular reflection intensity multiplier
-    float range;            // Maximum distance (spot/omni)
-    float falloff;          // Distance falloff factor (spot/omni)
-    float inner_cut_off;    // Spot light inner cutoff angle (degrees)
-    float outer_cut_off;    // Spot light outer cutoff angle (degrees)
-    float fog_energy;       // Volumetric fog energy multiplier
-    R3DLightType type;      // Light type (directional/spot/omni)
+	Vec3 position;          // Light position (spot/omni)
+	Vec3 direction;         // Light direction (spot/dir)
+	RLColor color;          // Light color
+	float energy;           // Light intensity/brightness multiplier
+	float specular;         // Specular reflection intensity multiplier
+	float range;            // Maximum distance (spot/omni)
+	float falloff;          // Distance falloff factor (spot/omni)
+	float inner_cut_off;    // Spot light inner cutoff angle (degrees)
+	float outer_cut_off;    // Spot light outer cutoff angle (degrees)
+	float fog_energy;       // Volumetric fog energy multiplier
+	R3DLightType type;      // Light type (directional/spot/omni)
 }
 
 <*
@@ -53,13 +53,13 @@ struct R3DLight
 *>
 struct R3DShadowMap
 {
-    uint handle;            // Internal shadow map handle (don't touch)
-    float softness;         // Softness factor for penumbra
-    float opacity;          // Shadow opacity factor
-    float depth_bias;       // Constant depth bias, in world units for spot and omni lights
-    float slope_bias;       // Slope-scaled depth bias, in world units for spot and omni lights
-    R3DLayer cull_mask;     // Layers considered when culling shadow casters for this map
-    R3DLightType type;      // Light type this shadow map was allocated for
+	uint handle;            // Internal shadow map handle (don't touch)
+	float softness;         // Softness factor for penumbra
+	float opacity;          // Shadow opacity factor
+	float depth_bias;       // Constant depth bias, in world units for spot and omni lights
+	float slope_bias;       // Slope-scaled depth bias, in world units for spot and omni lights
+	R3DLayer cull_mask;     // Layers considered when culling shadow casters for this map
+	R3DLightType type;      // Light type this shadow map was allocated for
 }
 
 // ========================================

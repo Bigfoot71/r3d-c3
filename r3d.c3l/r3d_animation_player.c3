@@ -19,8 +19,8 @@ import raylib6;
 *>
 enum R3DAnimationEvent : int
 {
-    FINISHED,   // Animation has finished playing (non-looping).
-    LOOPED,     // Animation has completed a loop.
+	FINISHED,   // Animation has finished playing (non-looping).
+	LOOPED,     // Animation has completed a loop.
 }
 
 // ========================================
@@ -48,10 +48,10 @@ alias R3DAnimationEventCallback = fn void(R3DAnimationPlayer* player, R3DAnimati
 *>
 struct R3DAnimationState
 {
-    float current_time; // Current playback time, in seconds.
-    float speed;        // Playback speed; can be negative for reverse playback.
-    bool play;          // Whether the animation is currently playing.
-    bool loop;          // True to enable looping playback.
+	float current_time; // Current playback time, in seconds.
+	float speed;        // Playback speed; can be negative for reverse playback.
+	bool play;          // Whether the animation is currently playing.
+	bool loop;          // True to enable looping playback.
 }
 
 <*
@@ -64,19 +64,19 @@ struct R3DAnimationState
 *>
 struct R3DAnimationPlayer
 {
-    R3DAnimationLib anim_lib;      // Animation library providing the available animations.
-    R3DSkeleton skeleton;          // Skeleton to animate.
+	R3DAnimationLib anim_lib;      // Animation library providing the available animations.
+	R3DSkeleton skeleton;          // Skeleton to animate.
 
-    R3DAnimationState* states;     // Array of animation states, one per animation.
-    int active_anim_index;         // Index of the current animation.
+	R3DAnimationState* states;     // Array of animation states, one per animation.
+	int active_anim_index;         // Index of the current animation.
 
-    Mat4* local_pose;              // Array of bone transforms representing the blended local pose.
-    Mat4* model_pose;              // Array of bone transforms in model space, obtained by hierarchical accumulation.
-    Mat4* skin_buffer;             // Array of final skinning matrices (invBind * modelPose), sent to the GPU.
-    uint skin_texture;             // GPU texture ID storing the skinning matrices as a 1D RGBA16F texture.
+	Mat4* local_pose;              // Array of bone transforms representing the blended local pose.
+	Mat4* model_pose;              // Array of bone transforms in model space, obtained by hierarchical accumulation.
+	Mat4* skin_buffer;             // Array of final skinning matrices (invBind * modelPose), sent to the GPU.
+	uint skin_texture;             // GPU texture ID storing the skinning matrices as a 1D RGBA16F texture.
 
-    R3DAnimationEventCallback event_callback;  // Callback function to receive animation events.
-    void* event_user_data;                     // Optional user data pointer passed to the callback.
+	R3DAnimationEventCallback event_callback;  // Callback function to receive animation events.
+	void* event_user_data;                     // Optional user data pointer passed to the callback.
 }
 
 // ========================================

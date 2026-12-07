@@ -26,11 +26,11 @@ typedef R3DBoundingBox = RLBoundingBox;
 *>
 struct R3DOrientedBox
 {
-    Vec3 center;
-    Vec3 axis_x;
-    Vec3 axis_y;
-    Vec3 axis_z;
-    Vec3 half_extents;
+	Vec3 center;
+	Vec3 axis_x;
+	Vec3 axis_y;
+	Vec3 axis_z;
+	Vec3 half_extents;
 }
 
 <*
@@ -38,9 +38,9 @@ struct R3DOrientedBox
 *>
 struct R3DCapsule
 {
-    Vec3 start;    // Start point of capsule axis
-    Vec3 end;      // End point of capsule axis
-    float radius;  // Capsule radius
+	Vec3 start;    // Start point of capsule axis
+	Vec3 end;      // End point of capsule axis
+	float radius;  // Capsule radius
 }
 
 <*
@@ -48,10 +48,10 @@ struct R3DCapsule
 *>
 struct R3DPenetration
 {
-    bool collides; // Whether shapes are overlapping
-    float depth;   // Penetration depth
-    Vec3 normal;   // Collision normal (direction to resolve penetration)
-    Vec3 mtv;      // Minimum Translation Vector (normal * depth)
+	bool collides; // Whether shapes are overlapping
+	float depth;   // Penetration depth
+	Vec3 normal;   // Collision normal (direction to resolve penetration)
+	Vec3 mtv;      // Minimum Translation Vector (normal * depth)
 }
 
 // ========================================

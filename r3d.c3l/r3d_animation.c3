@@ -22,9 +22,9 @@ import raylib6;
 *>
 struct R3DAnimationTrack
 {
-    float* times;    // Keyframe times (sorted, in animation ticks).
-    void* values;    // Keyframe values (Vec3 or Quat).
-    int count;       // Number of keyframes.
+	float* times;    // Keyframe times (sorted, in animation ticks).
+	void* values;    // Keyframe values (Vec3 or Quat).
+	int count;       // Number of keyframes.
 }
 
 <*
@@ -35,10 +35,10 @@ struct R3DAnimationTrack
 *>
 struct R3DAnimationChannel
 {
-    R3DAnimationTrack translation;  // Translation track (Vec3).
-    R3DAnimationTrack rotation;     // Rotation track (Quat).
-    R3DAnimationTrack scale;        // Scale track (Vec3).
-    int bone_index;                 // Index of the affected bone.
+	R3DAnimationTrack translation;  // Translation track (Vec3).
+	R3DAnimationTrack rotation;     // Rotation track (Quat).
+	R3DAnimationTrack scale;        // Scale track (Vec3).
+	int bone_index;                 // Index of the affected bone.
 }
 
 <*
@@ -50,12 +50,12 @@ struct R3DAnimationChannel
 *>
 struct R3DAnimation
 {
-    R3DAnimationChannel* channels;   // Array of animation channels, one per animated bone.
-    int channel_count;               // Total number of channels in this animation.
-    float ticks_per_second;          // Playback rate; number of animation ticks per second.
-    float duration;                  // Total length of the animation, in ticks.
-    int bone_count;                  // Number of bones in the target skeleton.
-    char[32] name;                   // Animation name (null-terminated string).
+	R3DAnimationChannel* channels;   // Array of animation channels, one per animated bone.
+	int channel_count;               // Total number of channels in this animation.
+	float ticks_per_second;          // Playback rate; number of animation ticks per second.
+	float duration;                  // Total length of the animation, in ticks.
+	int bone_count;                  // Number of bones in the target skeleton.
+	char[32] name;                   // Animation name (null-terminated string).
 }
 
 <*
@@ -66,8 +66,8 @@ struct R3DAnimation
 *>
 struct R3DAnimationLib
 {
-    R3DAnimation* animations;    // Array of animations included in this library.
-    int count;                   // Number of animations contained in the library.
+	R3DAnimation* animations;    // Array of animations included in this library.
+	int count;                   // Number of animations contained in the library.
 }
 
 // ========================================

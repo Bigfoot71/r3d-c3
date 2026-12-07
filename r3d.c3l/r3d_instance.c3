@@ -31,11 +31,11 @@ const int INSTANCE_ATTRIBUTE_COUNT = 5;
 *>
 bitstruct R3DInstanceFlags : uint
 {
-    bool position;  // Position attribute: 3 components
-    bool rotation;  // Rotation attribute: 4 components (quaternion)
-    bool scale;     // Scale attribute: 3 components
-    bool color;     // Color attribute: 4 components
-    bool custom;    // Custom attribute: 4 components
+	bool position;  // Position attribute: 3 components
+	bool rotation;  // Rotation attribute: 4 components (quaternion)
+	bool scale;     // Scale attribute: 3 components
+	bool color;     // Color attribute: 4 components
+	bool custom;    // Custom attribute: 4 components
 }
 
 <*
@@ -49,14 +49,14 @@ bitstruct R3DInstanceFlags : uint
 *>
 enum R3DInstanceFormat : int
 {
-    FLOAT32,    // 32-bit floating-point component.
-    FLOAT16,    // 16-bit floating-point component.
-    UNORM16,    // 16-bit unsigned normalized component.
-    SNORM16,    // 16-bit signed normalized component.
-    UNORM8,     // 8-bit unsigned normalized component.
-    SNORM8,     // 8-bit signed normalized component.
+	FLOAT32,    // 32-bit floating-point component.
+	FLOAT16,    // 16-bit floating-point component.
+	UNORM16,    // 16-bit unsigned normalized component.
+	SNORM16,    // 16-bit signed normalized component.
+	UNORM8,     // 8-bit unsigned normalized component.
+	SNORM8,     // 8-bit signed normalized component.
 
-    COUNT,      // Number of available instance formats.
+	COUNT,      // Number of available instance formats.
 }
 
 // ========================================
@@ -83,8 +83,8 @@ enum R3DInstanceFormat : int
 *>
 struct R3DInstanceLayout
 {
-    R3DInstanceFormat[5] formats;    // Storage format for each instance attribute.
-    R3DInstanceFlags flags;          // Enabled instance attribute mask.
+	R3DInstanceFormat[5] formats;    // Storage format for each instance attribute.
+	R3DInstanceFlags flags;          // Enabled instance attribute mask.
 }
 
 <*
@@ -95,9 +95,9 @@ struct R3DInstanceLayout
 *>
 struct R3DInstanceBuffer
 {
-    uint[5] buffers;          // One GPU buffer per attribute, indexed by attribute order.
-    R3DInstanceLayout layout;  // Instance buffer layout.
-    int capacity;              // Maximum number of instances.
+	uint[5] buffers;          // One GPU buffer per attribute, indexed by attribute order.
+	R3DInstanceLayout layout;  // Instance buffer layout.
+	int capacity;              // Maximum number of instances.
 }
 
 // ========================================

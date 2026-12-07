@@ -23,13 +23,13 @@ import raylib6;
 *>
 struct R3DVertex
 {
-    Vec3 position;         // Vertex position in object space.
-    ushort[2] texcoord;    // Texture coordinates stored as float16.
-    ichar[4] normal;       // Normal vector stored as SNORM8. XYZ are used, W is unused.
-    ichar[4] tangent;      // Tangent vector stored as SNORM8. XYZ are tangent, W stores handedness.
-    RLColor color;         // Vertex color in RGBA8.
-    char[4] bone_indices;  // Indices of up to 4 bones influencing this vertex.
-    char[4] bone_weights;  // Bone weights in UNORM8. Values should sum to 255.
+	Vec3 position;         // Vertex position in object space.
+	ushort[2] texcoord;    // Texture coordinates stored as float16.
+	ichar[4] normal;       // Normal vector stored as SNORM8. XYZ are used, W is unused.
+	ichar[4] tangent;      // Tangent vector stored as SNORM8. XYZ are tangent, W stores handedness.
+	RLColor color;         // Vertex color in RGBA8.
+	char[4] bone_indices;  // Indices of up to 4 bones influencing this vertex.
+	char[4] bone_weights;  // Bone weights in UNORM8. Values should sum to 255.
 }
 
 // ========================================

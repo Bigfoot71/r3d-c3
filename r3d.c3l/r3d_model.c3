@@ -31,18 +31,18 @@ typedef R3DMeshName = char[32];
 *>
 struct R3DModel
 {
-    R3DMesh* meshes;            // Array of meshes composing the model.
-    R3DMeshData* mesh_data;     // Array of meshes data in RAM (optional, can be NULL).
-    R3DMeshName* mesh_names;    // Array of meshes names (optional, can be NULL).
+	R3DMesh* meshes;            // Array of meshes composing the model.
+	R3DMeshData* mesh_data;     // Array of meshes data in RAM (optional, can be NULL).
+	R3DMeshName* mesh_names;    // Array of meshes names (optional, can be NULL).
 
-    R3DMaterial* materials;     // Array of materials used by the model.
-    int* mesh_materials;        // Array of material indices, one per mesh.
+	R3DMaterial* materials;     // Array of materials used by the model.
+	int* mesh_materials;        // Array of material indices, one per mesh.
 
-    int mesh_count;             // Number of meshes.
-    int material_count;         // Number of materials.
+	int mesh_count;             // Number of meshes.
+	int material_count;         // Number of materials.
 
-    RLBoundingBox aabb;         // Axis-Aligned Bounding Box encompassing the whole model.
-    R3DSkeleton skeleton;       // Skeleton hierarchy and bind pose used for skinning (NULL if non-skinned).
+	RLBoundingBox aabb;         // Axis-Aligned Bounding Box encompassing the whole model.
+	R3DSkeleton skeleton;       // Skeleton hierarchy and bind pose used for skinning (NULL if non-skinned).
 }
 
 // ========================================
