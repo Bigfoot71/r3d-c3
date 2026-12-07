@@ -60,7 +60,7 @@ enum R3DUpscaleMode : int
 	NEAREST,    // Nearest-neighbor upscaling: very fast, but produces blocky pixels.
 	LINEAR,     // Bilinear upscaling: very fast, smoother than nearest, but can appear blurry.
 	BICUBIC,    // Bicubic upscaling: slower, smoother, and less blurry than linear.
-	LANCZOS,    // Lanczos-2 upscaling: preserves more fine details, but is the most expensive.
+	FSR,        // AMD FSR 1 (EASU + RCAS): edge adaptive and sharpened, the most expensive.
 }
 
 <*
