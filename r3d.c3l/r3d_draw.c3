@@ -56,6 +56,26 @@ macro void @rendering_pro(R3DViewport* viewport, R3DCamera camera, RLRenderTextu
 	@body();
 }
 
+<*
+ Begins a cluster of draw calls, then calls [block].
+ The cluster will end after [block] has finished.
+
+ All draw calls submitted in [block] are first tested against the cluster AABB.
+ If the cluster fails the scene/shadow frustum test, none of the contained
+ objects are tested or drawn.
+
+ Clusters can be nested: a cluster is only tested when its parent is visible.
+ Instanced draws have no bounds of their own, a cluster is the way to cull them.
+
+ @param aabb : `world space bounds of the cluster, a zero AABB is never culled`
+*>
+macro void @cluster(RLBoundingBox aabb ;@body)
+{
+	begin_cluster(aabb);
+	defer end_cluster();
+	@body();
+}
+
 // ========================================
 // PUBLIC API
 // ========================================
