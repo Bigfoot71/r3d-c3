@@ -21,7 +21,7 @@ import raylib6;
 
  @return `a white texture`
 *>
-extern fn RLTexture2D get_white_texture() @cname("R3D_GetWhiteTexture");
+extern fn RLTexture2D get_texture_white() @cname("R3D_GetTextureWhite");
 
 <*
  Retrieves a default black texture.
@@ -30,7 +30,7 @@ extern fn RLTexture2D get_white_texture() @cname("R3D_GetWhiteTexture");
 
  @return `a black texture`
 *>
-extern fn RLTexture2D get_black_texture() @cname("R3D_GetBlackTexture");
+extern fn RLTexture2D get_texture_black() @cname("R3D_GetTextureBlack");
 
 <*
  Retrieves a default normal map texture.
@@ -39,18 +39,39 @@ extern fn RLTexture2D get_black_texture() @cname("R3D_GetBlackTexture");
 
  @return `a neutral normal texture`
 *>
-extern fn RLTexture2D get_normal_texture() @cname("R3D_GetNormalTexture");
+extern fn RLTexture2D get_texture_normal() @cname("R3D_GetTextureNormal");
 
 // ----------------------------------------
 // UTILS: Render Texture Retrieval Functions
 // ----------------------------------------
 
 <*
+ Retrieves the buffer containing the scene's albedo.
+
+ This texture is an RGB10_A2 texture containing the linear albedo
+ of the opaque surfaces, the alpha channel is unused.
+
+ Only opaque surfaces and decals write it, it is zero on the background.
+
+ The texture has the size of the viewport capacity, only the part
+ matching the last render size is valid.
+
+ The format field is set to R8G8B8A8, raylib has no RGB10_A2 format.
+
+ @param viewport : `viewport to get the buffer from, null for the default one`
+ @return `the albedo buffer texture`
+*>
+extern fn RLTexture2D get_buffer_albedo(R3DViewport* viewport) @cname("R3D_GetBufferAlbedo");
+
+<*
  Retrieves the buffer containing the scene's normal data.
 
- This texture stores octahedral-compressed normals using two 16-bit per-channel RG components.
+ This texture stores octahedral-compressed world space normals
+ using two 16-bit per-channel RG components.
 
- You can find the decoding functions in 'shaders/include/math.glsl'.
+ You can find the decoding functions in 'shaders/include/lib/math.glsl'.
+
+ Only opaque surfaces and decals write it, it is zero on the background.
 
  The texture has the size of the viewport capacity, only the part
  matching the last render size is valid.
@@ -61,10 +82,28 @@ extern fn RLTexture2D get_normal_texture() @cname("R3D_GetNormalTexture");
 extern fn RLTexture2D get_buffer_normal(R3DViewport* viewport) @cname("R3D_GetBufferNormal");
 
 <*
+ Retrieves the buffer containing the scene's material properties.
+
+ This texture is an RGBA8 texture containing the occlusion (R),
+ the roughness (G), the metalness (B) and the specular (A)
+ of the opaque surfaces.
+
+ Only opaque surfaces and decals write it, it is zero on the background.
+
+ The texture has the size of the viewport capacity, only the part
+ matching the last render size is valid.
+
+ @param viewport : `viewport to get the buffer from, null for the default one`
+ @return `the ORM buffer texture`
+*>
+extern fn RLTexture2D get_buffer_orm(R3DViewport* viewport) @cname("R3D_GetBufferORM");
+
+<*
  Retrieves the final depth buffer.
 
- This texture is an R16 texture containing a linear depth value
- normalized between the near and far clipping planes.
+ This texture is an R16F texture containing the linear depth,
+ the distance from the camera along the view axis, between
+ the near and far clipping planes.
 
  The texture is intended for post-processing effects outside of R3D
  that require access to linear depth information.
@@ -73,7 +112,7 @@ extern fn RLTexture2D get_buffer_normal(R3DViewport* viewport) @cname("R3D_GetBu
  matching the last render size is valid.
 
  @param viewport : `viewport to get the buffer from, null for the default one`
- @return `the final depth buffer texture (R16, linear depth)`
+ @return `the final depth buffer texture (R16F, linear depth)`
 *>
 extern fn RLTexture2D get_buffer_depth(R3DViewport* viewport) @cname("R3D_GetBufferDepth");
 
