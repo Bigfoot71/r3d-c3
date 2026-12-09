@@ -26,6 +26,10 @@ typedef R3DScreenBuffer = void;
  Screen shaders are custom fullscreen post-processing passes inserted at
  specific points of the frame.
 
+ The OPAQUE stage runs after the opaque surfaces and the background, before
+ fog and forward rendering (unlit opaque and blended surfaces). There the
+ image matches the geometry buffers.
+
  The SCENE stage runs before built-in post-processing and receives
  scene-referred HDR linear color. It is an advanced stage: effects
  may affect bloom, auto exposure, and all later passes.
@@ -43,6 +47,7 @@ typedef R3DScreenBuffer = void;
 *>
 enum R3DScreenShaderStage : int
 {
+	OPAQUE, // After opaque surfaces and background, before fog and forward rendering.
 	SCENE,  // Before built-in post-processing; advanced HDR scene stage.
 	POST,   // After built-in HDR post-processing, before output conversion.
 	OUTPUT, // After output conversion, before anti-aliasing.
