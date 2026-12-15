@@ -41,9 +41,9 @@ typedef R3DScreenBuffer = void;
  anti-aliasing. It receives display-referred LDR color and is suitable for
  most artistic image effects.
 
- The FINAL stage runs after anti-aliasing, before the final blit. It receives
- the final display-referred image and is suitable for overlays, grain,
- scanlines, sharpening, fades, and debug visualization.
+ The FINAL stage runs after anti-aliasing and the scaling to the output size,
+ at the output resolution. It receives the final display-referred image and
+ is suitable for overlays, grain, scanlines, sharpening, fades, and debug visualization.
 *>
 enum R3DScreenShaderStage : int
 {
@@ -51,7 +51,7 @@ enum R3DScreenShaderStage : int
 	SCENE,  // Before built-in post-processing; advanced HDR scene stage.
 	POST,   // After built-in HDR post-processing, before output conversion.
 	OUTPUT, // After output conversion, before anti-aliasing.
-	FINAL,  // After anti-aliasing, before final blit.
+	FINAL,  // After anti-aliasing and scaling, at the output resolution.
 	COUNT,  // Number of screen shader stages.
 }
 
