@@ -90,7 +90,6 @@ enum R3DOutputMode : int
 	RADIANCE,
 	SPECULAR,
 	SSAO,
-	SSIL,
 	SSGI,
 	SSR,
 	BLOOM,
