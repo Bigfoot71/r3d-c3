@@ -196,11 +196,11 @@ struct R3DEnvDoF
 struct R3DEnvBloom
 {
 	R3DBloom mode;          // How the glow is blended with the scene (default: DISABLED)
-	float levels;           // Spread of the glow [0-1], higher = wider (default: 0.5)
-	float intensity;        // Strength of the glow (default: 0.05)
+	float intensity;        // Strength of the glow (default: 0.25)
+	float radius;           // Reach of the widest glow, as a fraction of the image height (default: 0.25)
+	float scatter;          // Share of the light going to the wide glows [0-1], lower = tighter (default: 0.5)
 	float threshold;        // Brightness from which areas glow (default: 0.0)
 	float soft_threshold;   // Smoothness of that threshold [0-1] (default: 0.5)
-	float filter_radius;    // Blur radius of the glow (default: 1.0)
 }
 
 <*
@@ -366,11 +366,11 @@ const R3DEnvDoF ENV_DOF_BASE = {
 *>
 const R3DEnvBloom ENV_BLOOM_BASE = {
 	.mode           = DISABLED,
-	.levels         = 0.5f,
-	.intensity      = 0.05f,
+	.intensity      = 0.25f,
+	.radius         = 0.25f,
+	.scatter        = 0.5f,
 	.threshold      = 0.0f,
 	.soft_threshold = 0.5f,
-	.filter_radius  = 1.0f,
 };
 
 <*
