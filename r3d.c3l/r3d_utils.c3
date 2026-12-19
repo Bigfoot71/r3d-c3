@@ -116,6 +116,26 @@ extern fn RLTexture2D get_buffer_orm(R3DViewport* viewport) @cname("R3D_GetBuffe
 *>
 extern fn RLTexture2D get_buffer_depth(R3DViewport* viewport) @cname("R3D_GetBufferDepth");
 
+<*
+ Retrieves the buffer containing the motion of each pixel since the previous frame.
+
+ This texture is an RG16F texture containing the motion in screen UV,
+ the position of a pixel on the previous frame is its UV minus its velocity.
+ It is rendered with TAA, or when enabled with set_velocity_enabled().
+
+ Only opaque surfaces write it, the other pixels hold 65504 and only move
+ with the camera, their motion can be found from their depth and the camera matrices.
+
+ The texture has the size of the viewport capacity, only the part
+ matching the last render size is valid.
+
+ The format field is set to R32, raylib has no RG16F format.
+
+ @param viewport : `viewport to get the buffer from, null for the default one`
+ @return `the velocity buffer texture, with an id of 0 if the last render did not produce it`
+*>
+extern fn RLTexture2D get_buffer_velocity(R3DViewport* viewport) @cname("R3D_GetBufferVelocity");
+
 // ----------------------------------------
 // UTILS: Camera Matrices Retrieval Functions
 // ----------------------------------------

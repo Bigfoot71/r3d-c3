@@ -199,6 +199,21 @@ extern fn void push_light_ex(R3DLight light, R3DShadowMap map, bool update_shado
 extern fn void push_probe(R3DProbe probe, bool update_probe) @cname("R3D_PushProbe");
 
 <*
+ Identifies the object of the next draw command, for its motion.
+
+ When the velocity is rendered (TAA or set_velocity_enabled()), the motion of an object is found by comparing its transform
+ with the one drawn with the same key on the previous frame. Without a key, the transform is
+ assumed unchanged, which suits static objects. Skinning and instance buffers move by themselves.
+
+ The key applies to the next draw_*() call only, 0 means no key.
+ A key must be unique among the draws of a frame, the address of the object is a natural choice.
+ Ignored when the velocity is not rendered.
+
+ @param key : `identifier of the object, stable from frame to frame`
+*>
+extern fn void set_motion_key(ulong key) @cname("R3D_SetMotionKey");
+
+<*
  Queues a mesh draw command with position and uniform scale.
 
  The command is executed during end().
