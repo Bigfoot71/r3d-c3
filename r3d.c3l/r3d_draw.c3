@@ -57,6 +57,22 @@ macro void @rendering_pro(R3DViewport* viewport, R3DCamera camera, RLRenderTextu
 }
 
 <*
+ Begins the capture of probes outside of a frame, then calls [block].
+ The probes are captured after [block] has finished.
+
+ Push them with R3DProbeUpdate.NONE afterwards to use them in a frame.
+
+ @param env : `environment to capture (background, ambient and fog), null for the default viewport's one`
+ @param probes : `probes to capture, they also light each other`
+*>
+macro void @capturing_probes(R3DEnvironment* env, R3DProbe[] probes ;@body)
+{
+	begin_probes(env, probes.ptr, (int)probes.len);
+	defer end_probes();
+	@body();
+}
+
+<*
  Begins a cluster of draw calls, then calls [block].
  The cluster will end after [block] has finished.
 
@@ -132,6 +148,25 @@ extern fn void begin_pro(R3DViewport* viewport, R3DCamera camera, RLRenderTextur
 extern fn void end() @cname("R3D_End");
 
 <*
+ Begins the capture of probes outside of a frame, to bake static ones in advance.
+
+ Submit the lights and draw calls to capture between begin_probes() and end_probes(),
+ then push the probes with R3DProbeUpdate.NONE to use them in a frame.
+
+ Directional shadows are rendered around each probe, within the range of the light.
+
+ @param env : `environment to capture (background, ambient and fog), null for the default viewport's one`
+ @param probes : `probes to capture, they also light each other`
+ @param count : `number of probes`
+*>
+extern fn void begin_probes(R3DEnvironment* env, R3DProbe* probes, int count) @cname("R3D_BeginProbes");
+
+<*
+ Captures the probes given to begin_probes().
+*>
+extern fn void end_probes() @cname("R3D_EndProbes");
+
+<*
  Begins a cluster of draw calls.
 
  All draw calls submitted until the matching end_cluster() are first
@@ -169,11 +204,9 @@ extern fn void push_light(R3DLight light) @cname("R3D_PushLight");
  The light is submitted for rendering during end(), and must be pushed
  again on every frame between begin() and end() to remain visible.
 
- The shadow map is re-rendered whenever update_shadow is true, or when it has never
- been rendered before (so static lights can safely pass false from the start and
- still get valid shadows). This happens even if the light is currently off-screen,
- so you can safely ignore visibility when driving update_shadow, or factor it in
- yourself if you want to defer updates for off-screen lights.
+ The shadow map is rendered again when update_shadow is true, and the first time it is pushed,
+ so static lights can always pass false. If the light is out of view, the update waits
+ until it is visible again (except for directional lights), so there is no need to check it.
 
  @param light : `the light data to submit (see R3DLight)`
  @param map : `the shadow map to associate with this light for this frame`
@@ -182,21 +215,19 @@ extern fn void push_light(R3DLight light) @cname("R3D_PushLight");
 extern fn void push_light_ex(R3DLight light, R3DShadowMap map, bool update_shadow) @cname("R3D_PushLightEx");
 
 <*
- Queues a probe to be rendered for the current frame.
+ Queues a probe to light the current frame.
 
- The probe is submitted for rendering during end(), and must be pushed
- again on every frame between begin() and end() to remain active.
+ Must be pushed again on every frame between begin() and end() to remain active.
 
- The probe is re-captured whenever update_probe is true, or when it has never been
- captured before (so static probes can safely pass false from the start and still
- get valid data). This happens even if the probe is currently off-screen, so you
- can safely ignore visibility when driving update_probe, or factor it in yourself
- if you want to defer updates for off-screen probes.
+ The requested update is done even if the probe is off-screen. The other probes pushed in
+ the frame light the capture, as long as they have already been captured themselves.
+
+ Static probes can also be captured in advance, see begin_probes().
 
  @param probe : `the probe data to submit (see R3DProbe)`
- @param update_probe : `whether the probe's capture should be re-rendered this frame. If false, the previously captured content is reused instead`
+ @param update : `how its capture is updated. With NONE a static probe is captured once, when it is pushed for the first time`
 *>
-extern fn void push_probe(R3DProbe probe, bool update_probe) @cname("R3D_PushProbe");
+extern fn void push_probe(R3DProbe probe, R3DProbeUpdate update) @cname("R3D_PushProbe");
 
 <*
  Identifies the object of the next draw command, for its motion.

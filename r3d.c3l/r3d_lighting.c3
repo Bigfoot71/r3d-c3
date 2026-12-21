@@ -53,11 +53,12 @@ struct R3DLight
 *>
 struct R3DShadowMap
 {
-	uint handle;            // Internal shadow map handle (don't touch)
-	float softness;         // Softness factor for penumbra
-	float opacity;          // Shadow opacity factor
-	float depth_bias;       // Constant depth bias, in world units for spot and omni lights
-	float slope_bias;       // Slope-scaled depth bias, in world units for spot and omni lights
+	uint handle;            // Internal shadow map handle (read only)
+	int size;               // Size of the map in pixels, per face for omni lights (read only)
+	float softness;         // Blur radius of the shadow edges, in world units (default: 0.03)
+	float opacity;          // Shadow opacity factor (default: 1.0)
+	float depth_bias;       // Constant depth bias, in world units
+	float slope_bias;       // Depth bias added on surfaces at grazing angles to the light, in world units
 	R3DLayer cull_mask;     // Layers considered when culling shadow casters for this map
 	R3DLightType type;      // Light type this shadow map was allocated for
 }
@@ -108,29 +109,29 @@ extern fn R3DLight create_omni_light(Vec3 pos, float range, RLColor color, float
 // ----------------------------------------
 
 <*
- Allocates a shadow map layer for a given light type.
+ Loads a shadow map for a type of light.
 
- The shadow map resolution is fixed per light type and configured via
- SHADOW_DIR_SIZE, SHADOW_SPOT_SIZE and SHADOW_OMNI_SIZE hints
- before R3D is initialized.
+ Shadow maps share texture pages, see the SHADOW_PAGE_SIZE hint. Good starting points are
+ 4096 for directional lights, 2048 for spots, and 1024 for omni lights which use six faces.
 
- @param type : `the light type this shadow map will be used with (must match the type of the light it is later passed to via push_light())`
- @return `newly allocated shadow map`
+ @param type : `type of the lights it will be pushed with, see push_light_ex()`
+ @param size : `size in pixels, per face for omni lights, rounded up to a power of two`
+ @return `loaded shadow map, invalid on failure (size not in the range of a page, or no more room), see is_shadow_map_valid()`
 *>
-extern fn R3DShadowMap load_shadow_map(R3DLightType type) @cname("R3D_LoadShadowMap");
+extern fn R3DShadowMap load_shadow_map(R3DLightType type, int size) @cname("R3D_LoadShadowMap");
 
 <*
- Releases a shadow map, freeing its layer for reuse.
+ Unloads a shadow map.
 
  @param shadow_map : `shadow map to unload`
 *>
 extern fn void unload_shadow_map(R3DShadowMap shadow_map) @cname("R3D_UnloadShadowMap");
 
 <*
- Returns whether the shadow map has a valid allocated layer.
+ Returns whether the shadow map is loaded.
 
  @param shadow_map : `shadow map to check`
- @return `true if the shadow map has a valid allocated layer`
+ @return `true if the shadow map is loaded`
 *>
 extern fn bool is_shadow_map_valid(R3DShadowMap shadow_map) @cname("R3D_IsShadowMapValid");
 
